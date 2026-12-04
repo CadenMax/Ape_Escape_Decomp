@@ -6,7 +6,7 @@
 // (D_800B2900_optionsIconUVs ..) and bss (D_800BF050_pauseOptions) are its own. The
 // file name is ours, from the Pause_Options functions; no string names it. It builds in two parts: Str_Nth
 // only reproduces under GCC 2.7.2 -G8 with MASPSX, the rest under the 2.8.1 default
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Sound_SetStereo_80087D3C
 #include "ctx.h"

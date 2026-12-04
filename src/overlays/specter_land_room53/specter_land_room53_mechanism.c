@@ -6,7 +6,7 @@
 // starts 16-aligned here, so nothing inside can begin another object. Mechanism_DebrisInit is the same code as
 // bns.0B9000's and bns.0A3000's Mechanism_DebrisInit. The file name is ours: no string in the overlay names a source file. One setting builds the
 // whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 #include "ctx.h"
 #include "room53boss.h"
 #include "inline_n.h"

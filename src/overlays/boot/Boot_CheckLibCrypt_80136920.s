@@ -6,7 +6,7 @@
  * builds a key that an `addi` loop XORs over the 0x200 words at D_80136B70,
  * which the function then compares against the copy 0x800 bytes later. The
  * project allows no inline asm in C, so the whole function stays assembly.
- * Listed in tools/handwritten_asm.json.
+ * Listed in tools/data/handwritten_asm.json.
  */
 
 .set noreorder

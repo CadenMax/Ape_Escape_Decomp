@@ -10,7 +10,7 @@
 // (D_800BF430_soundLoops ..) is its own. The file name is ours, from the Sound_
 // prefix; no string names it. It builds in two parts: Sound_StartRoomLoops and Sound_SetLoopsAudible need
 // -mhard-float (the loop-invariant hoisting pin), the rest the default register count
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Snd_IsDmaBusy_800A1D88
 #define DECLARES_Snd_PlaySEEx_800A3298

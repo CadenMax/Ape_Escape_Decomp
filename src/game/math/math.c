@@ -3,7 +3,7 @@
 // address order. One of the developers' original files, recovered from the link layout: nop padding closes its
 // text on both sides (1 word after room_area.c's Room_AreaMaskAt_8004628C, 2 before Camera_LookAt_80046690). None of
 // its functions use rodata or data, so nothing else marks its edges. Its last function, func_80046638 (Vec_Length) at
-// 0x80046638, stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name is ours, from the
+// 0x80046638, stays its own file: a frozen legacy source, tools/data/legacy_asm.json. The file name is ours, from the
 // Math_ prefix; no string names it.
 #include "ctx.h"
 #include "matrix.h"

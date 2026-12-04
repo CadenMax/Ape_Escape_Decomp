@@ -21,7 +21,7 @@
 // Banana_GameDestroy, Banana_GamePickPattern, Banana_GameScoreStep, Banana_GameArmDirDistance and Banana_GameCheckStep
 // use PsyQ 4.1 -O2 -G8, Banana_GameCheckLevelUp and Banana_GamePlay PsyQ 4.1 -O2 -G0, all with maspsx; the others GCC
 // 2.8.1 -O2 -G0 with maspsx (the noreorder-epilogue variant; Banana_GameCueStep with sink-restores too), except
-// Banana_GameResetPhase with GNU as (tools/compiler_assignments.json).
+// Banana_GameResetPhase with GNU as (tools/data/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Banana_DancerStepBounce_80102750
 #include "ctx.h"

@@ -4,7 +4,7 @@
 // behind its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; its
 // own data (the clear rectangle and its two strings, 0x8013C7D8-0x8013C810) follows it and closes it.
 // The file name is ours: no string in the overlay names a source file. One setting builds
-// the whole file: GCC 2.8.1 -O2 -G0 with maspsx, pinned (tools/compiler_assignments.json).
+// the whole file: GCC 2.8.1 -O2 -G0 with maspsx, pinned (tools/data/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"

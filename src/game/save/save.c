@@ -14,7 +14,7 @@
 // D_800E00D8_save) the functions use interleave across every 16-byte-aligned start from Save_Load to Training_Pending;
 // the aligned starts after it (0x80097900, 0x800979C0, 0x80097B40, 0x80097F40, 0x80098090, 0x80098400) have no data of
 // their own to test, and nothing marks a boundary at any of them. func_8009640C at 0x8009640C stays its own file: a
-// frozen legacy source, tools/legacy_asm.json. It builds with one setting for the whole file, GCC 2.8.1 -O2 -G0
+// frozen legacy source, tools/data/legacy_asm.json. It builds with one setting for the whole file, GCC 2.8.1 -O2 -G0
 // -mhard-float and GNU as. The file name is ours, from the Save_ prefix; no string names it.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Sound_SetVolume_800863BC
@@ -456,7 +456,7 @@ s32 Save_SetFlag_800963D4(s32 flag) {
     return 0;
 }
 
-// func_8009640C (0x8009640C) stays its own file: a frozen legacy source, tools/legacy_asm.json.
+// func_8009640C (0x8009640C) stays its own file: a frozen legacy source, tools/data/legacy_asm.json.
 u32 Save_SetProgressByte_80096440(u32 idx, u32 value) {
     u32 low3;
     u8 *base;

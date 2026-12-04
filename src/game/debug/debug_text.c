@@ -10,7 +10,7 @@
 // by the menu) is a weak hint that the MINI GAME menu (DebugMinigameMenu_Main, Update) was a file of its own,
 // but no padding or data proves a boundary there. The file name is ours, from the DebugText_ prefix; no
 // string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant
-// hoisting pin) with MASPSX (tools/compiler_assignments.json).
+// hoisting pin) with MASPSX (tools/data/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Game_ResetActors_80010B50
 #include "ctx.h"

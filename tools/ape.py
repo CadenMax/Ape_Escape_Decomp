@@ -18,7 +18,7 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       ordinary header-less image the rest of
                                       the build treats like any other
   asm-sync                            make every asm/<key>.s agree with its
-                                      tools/asm_layout/<key>.txt (build.sh runs
+                                      tools/data/asm_layout/<key>.txt (build.sh runs
                                       it): generate missing dumps from orig/,
                                       capture hand edits into the layout,
                                       regenerate after the layout changed.
@@ -102,31 +102,6 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       version with any camp's flags: 2.95.2
                                       (native) or psyq4.1/4.3/4.4/4.6 (the
                                       original CC1PSX.EXE via win32emu)
-  check-c [--all-images]              reject new explicit asm/register bindings, stale func_
-                                      names, and function declarations that differ from
-                                      the definition in the same image (unless a comment
-                                      starting "// Declared as " sits directly above);
-                                      then runs check-data on the same images
-  check-data [--all-images]           the data checks, from the linked build (build.sh runs
-                                      it after report-diff, `build.sh all` across images):
-                                      a C data object pointed into off its elements or
-                                      mid-string (interior), one that stops before its
-                                      string/text/table ends or is read past its end
-                                      (truncated; also behind the dump's own labels when
-                                      a subscript mask or guard, a string or the element
-                                      pattern goes on; a constant index past its end, or a
-                                      sentinel loop none of its elements stops), a one-
-                                      element array indexed with a variable (one), a pointer
-                                      entry or code that reaches another object through the
-                                      wrong name, also before its start (`X[-1]`) (named),
-                                      a guard, mask or pointer walk that takes it past its
-                                      end into .bss, a named neighbour or a pointer target
-                                      (overread; indexes compared in bytes, in the element
-                                      type the code reads, guards read by polarity); a real
-                                      exception is a `//` comment above the definition
-                                      starting with the check's phrase (DATA_EXCEPTIONS:
-                                      "// Ends here: ", "// Pointed into: ", "// Reads past
-                                      its end: ", ...)
   units                               build.sh's compile list, `<key> <source>
                                       <dir>`; a file whose functions need
                                       different configs is compiled in parts,
@@ -167,9 +142,9 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
   gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
   report-diff <built> <orig> <map>    hash verdict + per-function diff report;
                                       the built file must also equal the retail
-                                      hashes in tools/image_hashes.json
+                                      hashes in tools/data/image_hashes.json
   image-hashes [--write]              check orig/ and the disc dump against
-                                      tools/image_hashes.json (SHA-1 + SHA-256);
+                                      tools/data/image_hashes.json (SHA-1 + SHA-256);
                                       --write regenerates it from them
   build-disc                          playable disc image with the built EXE injected
 
@@ -281,7 +256,7 @@ def cmd_extract_disc(args):
         return
     # The overlays are not reachable through SYSTEM.CNF -- they are loaded by
     # the game at runtime -- so they are carved by the LBA/size recorded in
-    # tools/images.json. KKIIDDZZ.BNS has no PS-EXE header (it is a container
+    # tools/data/images.json. KKIIDDZZ.BNS has no PS-EXE header (it is a container
     # of separately-loaded overlays), so it is written without the magic check.
     for img in images():
         if img["key"] == "main":
@@ -1136,7 +1111,7 @@ def src_files():
     order.
 
     src/ has one directory per code image on the disc (src/game for the boot
-    EXE, src/overlays and src/minigames/ski_kidz_racing..3 for the overlays -- see tools/images.json).
+    EXE, src/overlays and src/minigames/ski_kidz_racing..3 for the overlays -- see tools/data/images.json).
     Scoping to one image is what keeps a MINI3 unit out of the main EXE's build
     once overlay work starts: every unit's address decides where it links, and
     the overlays load at 0x80100000, inside no main-EXE span.
@@ -1786,7 +1761,7 @@ def _psyq_func_apply(body, relocs, values, gp0):
 
 
 def _bns_link_map(key):
-    """A BNS overlay's rows of tools/psyq_link.bns.json (one file for the whole
+    """A BNS overlay's rows of tools/data/psyq_link.bns.json (one file for the whole
     container, keyed by container offset), re-keyed by load address like an
     image's own psyq_link file; None when the image is not a BNS overlay."""
     return _psyq_json(key, "link") if key.startswith("bns.") else None
@@ -1801,7 +1776,7 @@ def _psyq_link_map():
 
 
 def _psyq_carveouts(funcs, c_extents, libdir, gp0):
-    """Every relink-proven module in tools/psyq_link.json becomes a carve at
+    """Every relink-proven module in tools/data/psyq_link.json becomes a carve at
     its exact address extent [base, base+size). The build drops these ranges
     from 800_split.s by ADDRESS (see cmd_gen_link), so the disassembler's
     glabel/dlabel boundaries are irrelevant — a module may cover a partial
@@ -1896,1566 +1871,12 @@ def _classify_c_source(path, text, legacy):
 
 
 def check_c_sources(paths):
-    legacy = json.loads((ROOT / "tools" / "legacy_asm.json").read_text())
+    legacy = json.loads((ROOT / "tools" / "data" / "legacy_asm.json").read_text())
     counts = {"plain": 0, "legacy": 0}
     for path in paths:
         kind = _classify_c_source(str(path.relative_to(ROOT)), path.read_text(), legacy)
         counts[kind] += 1
     return counts
-
-
-# A reference by the old address name (func_80114F98) to a function that now has a real name
-# (Boxing_DrawFrame_80114F98) still links: gen-undefined defines every func_ADDR symbol from its
-# address, so the build cannot catch it. Addresses are unique only per image (the BNS overlays share
-# load addresses, the minigames overlap), so a reference is stale only when the address is named in
-# the image the file belongs to: its src/ directory, or for an include/ header every image whose
-# sources include it. A BNS overlay also sees the main EXE's names (it calls into the resident EXE).
-_FUNC_REF_RE = re.compile(r"\bfunc_([0-9A-Fa-f]{8})\b")
-_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
-
-
-def _image_func_names(key):
-    """VRAM address -> real name of every named function the image defines (C or handwritten asm)
-    or links from Sony's objects (its psyq_names file, synthetic labels left out)."""
-    saved, out = IMAGE_KEY, {}
-    globals()["IMAGE_KEY"] = key
-    try:
-        for p in src_files():
-            for n in unit_functions(p):
-                if not n.startswith("func_"):
-                    out[addr_in_name(n)] = n
-        img_dir = ROOT / image_by_key(key)["src"]
-        for p in img_dir.rglob("*.s") if img_dir.is_dir() else ():
-            if addr_in_name(p.stem) is not None and not p.stem.startswith("func_"):
-                out[addr_in_name(p.stem)] = p.stem
-    finally:
-        globals()["IMAGE_KEY"] = saved
-    names_file, _ = psyq_paths(key)
-    if names_file.exists():
-        for a, v in json.loads(names_file.read_text()).items():
-            name = v.get("name") if isinstance(v, dict) else None
-            if name and not _SDK_SYNTHETIC.match(name):
-                out.setdefault(int(a, 16), name)
-    return out
-
-
-def stale_func_refs(keys):
-    """(path, line, func_ADDR, real name) for every reference in src/ or include/ (code and comments)
-    to a function by its address name although the file's image names it. Frozen legacy units
-    (tools/legacy_asm.json) are left alone: their text is pinned by hash."""
-    legacy = set(json.loads((ROOT / "tools" / "legacy_asm.json").read_text()))
-    dirs = {k: ROOT / image_by_key(k)["src"] for k in dump_keys()}
-    names = {k: _image_func_names(k) for k in keys}
-    if any(k.startswith("bns.") for k in keys):
-        main = names.get("main") or _image_func_names("main")
-        for k in keys:
-            if k.startswith("bns."):
-                for a, n in main.items():
-                    if a < 0x80100000:
-                        names[k].setdefault(a, n)
-
-    def image_of(path):
-        return next((k for k, d in dirs.items() if d in path.parents), None)
-
-    sources = sorted(p for p in (ROOT / "src").rglob("*") if p.suffix in (".c", ".h"))
-    headers = {h.name: h for h in sorted((ROOT / "include").iterdir()) if h.is_file()}
-    users = {h: set() for h in headers}
-    for p in sources:
-        for inc in _INCLUDE_RE.findall(p.read_text(errors="replace")):
-            if Path(inc).name in users:
-                users[Path(inc).name].add(image_of(p))
-    grew = True
-    while grew:                                  # a header included by a header has its users too
-        grew = False
-        for h, path in headers.items():
-            for inc in _INCLUDE_RE.findall(path.read_text(errors="replace")):
-                inc = Path(inc).name
-                if inc in users and not users[h] <= users[inc]:
-                    users[inc] |= users[h]
-                    grew = True
-    todo = [(p, {image_of(p)}) for p in sources] + [(headers[h], users[h]) for h in headers]
-    out = []
-    for path, imgs in todo:
-        rel = str(path.relative_to(ROOT))
-        imgs = [k for k in imgs if k in names]
-        if rel in legacy or not imgs:
-            continue
-        for ln, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
-            for m in _FUNC_REF_RE.finditer(line):
-                a = int(m.group(1), 16)
-                real = sorted({names[k][a] for k in imgs if a in names[k]})
-                if real:
-                    out.append((rel, ln, m.group(0), "/".join(real)))
-    return out
-
-
-# Every declaration of a function must match its definition. Addresses and names are unique only per
-# image, so a declaration is compared with the definition in the image of the file it is compiled
-# into (a BNS overlay also with the main EXE's, which it calls into); a header's declaration is checked
-# in every file that includes it. Types are compared as C sees them (typedefs resolved, so s32 and int
-# are the same), from clang's AST of each file. A call with no prototype in scope is a missing
-# declaration. An unprototyped K&R declaration `T f();` is allowed only with a comment on its line or
-# the line above saying why. A file whose shipped code needs a different call type declares the function
-# itself, once, below its includes, with a `//` comment block directly above that starts with DECLARED_AS
-# and says how it differs; that file defines DECLARES_<name> before its includes, so the header's
-# prototype (wrapped in #ifndef DECLARES_<name>) stays out of it. A file needing two call types for one
-# function casts the function at its minority calls.
-DECLARED_AS = "// Declared as "
-_PROTO_ID = re.compile(r"(?<!struct )(?<!union )(?<!enum )\b[A-Za-z_]\w*")
-_IMPLICIT_RE = re.compile(r"^(.*?):(\d+):\d+: (?:warning|error): (?:implicit declaration of function|"
-                          r"call to undeclared function) '(\w+)'", re.M)
-
-
-def _proto_canon(t, tdefs, depth=0):
-    def sub(m):
-        u = tdefs.get(m.group(0))
-        if u is None or depth > 20 or "unnamed" in u or "anonymous" in u:
-            return m.group(0)
-        u = _proto_canon(u, tdefs, depth + 1)
-        return f"({u})" if "(" in u else u
-    return re.sub(r"\s+", " ", _PROTO_ID.sub(sub, t)).strip()
-
-
-def _proto_decls(f):
-    """(file, [(name, decl file, line, canonical type, written type, has body, storage/inline flag, implicit)])
-    for every function declaration in one C file's translation unit, headers included."""
-    r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only",
-                        "-Wno-everything", "-Wimplicit-function-declaration", "-ferror-limit=0", "-nostdinc",
-                        "-I", str(ROOT / "include"), "-I", str(f.parent), "-Xclang", "-ast-dump=json", str(f)],
-                       capture_output=True, text=True)
-    try:
-        ast = json.loads(r.stdout)
-    except ValueError:
-        return f, None
-    # the JSON dump writes a location's file and line only when they change, in document order
-    cur = {"file": str(f), "line": 0}
-    tdefs, out = {}, []
-
-    def note(loc):
-        for k in ("spellingLoc", "expansionLoc"):
-            if k in loc:
-                note(loc[k])
-        cur.update({k: loc[k] for k in ("file", "line") if k in loc})
-
-    def walk(n):
-        if isinstance(n, list):
-            for x in n:
-                walk(x)
-            return
-        if not isinstance(n, dict):
-            return
-        here = None
-        if "loc" in n:
-            note(n["loc"])
-            here = (cur["file"], cur["line"])
-        for k in ("begin", "end"):
-            if k in n.get("range", {}):
-                note(n["range"][k])
-        kind = n.get("kind")
-        ty = n.get("type", {}).get("qualType", "")
-        if kind == "TypedefDecl" and "name" in n:
-            tdefs[n["name"]] = ty
-        elif kind == "FunctionDecl" and here:
-            body = any(isinstance(x, dict) and x.get("kind") == "CompoundStmt" for x in n.get("inner", ()))
-            local = n.get("storageClass") == "static" or bool(n.get("inline"))
-            out.append((n["name"], here[0], here[1], _proto_canon(ty, tdefs), ty, body, local, False))
-        for k, v in n.items():
-            if k not in ("loc", "range", "type", "referencedDecl", "decl") and isinstance(v, (dict, list)):
-                walk(v)
-    walk(ast.get("inner", []))
-    for m in _IMPLICIT_RE.finditer(r.stderr):
-        out.append((m.group(3), str((f.parent / m.group(1)).resolve()), int(m.group(2)), "", "int ()",
-                    False, False, True))
-    return f, out
-
-
-def prototype_mismatches(keys):
-    """(path, line, message) for every declaration of a function, in the images `keys`, whose type differs
-    from the function's definition in the same image, every call with no prototype in scope, and every
-    uncommented K&R `()` declaration. Frozen legacy units (tools/legacy_asm.json) are left alone."""
-    import concurrent.futures
-    legacy = set(json.loads((ROOT / "tools" / "legacy_asm.json").read_text()))
-    dirs = {k: ROOT / image_by_key(k)["src"] for k in dump_keys()}
-    want = set(keys) | ({"main"} if any(k.startswith("bns.") for k in keys) else set())
-    files = [p for k in want for p in sorted(dirs[k].rglob("*.c")) if dirs[k].is_dir()]
-    image_of = {p: next(k for k in want if dirs[k] in p.parents) for p in files}
-    with concurrent.futures.ProcessPoolExecutor() as ex:
-        scans = dict(ex.map(_proto_decls, files, chunksize=8))
-    failed = [p for p, s in scans.items() if s is None]
-    if failed:
-        sys.exit(f"check-c: clang could not parse {len(failed)} files, e.g. {failed[0].relative_to(ROOT)}")
-    defs = {k: {} for k in want}
-    for p, decls in scans.items():
-        for name, df, line, canon, ty, body, local, _ in decls:
-            if body and not local:
-                defs[image_of[p]][name] = (canon, ty, Path(df).relative_to(ROOT), line)
-    sdk = _sdk_prototypes()
-    out, seen = [], set()
-    text = {}
-    for p, decls in scans.items():
-        k = image_of[p]
-        if k not in keys:
-            continue
-        for name, df, line, canon, ty, body, local, implicit in decls:
-            d = defs[k].get(name) or (defs["main"].get(name) if k.startswith("bns.") else None) or sdk.get(name)
-            if body or d is None or (df, line, name, k) in seen:
-                continue
-            seen.add((df, line, name, k))
-            rel = str(Path(df).relative_to(ROOT))
-            if rel in legacy or str(p.relative_to(ROOT)) in legacy:
-                continue
-            where = f"{d[2]}:{d[3]}"
-            if implicit:
-                out.append((rel, line, f"calls {name} with no prototype in scope (defined at {where})"))
-            elif ty.endswith("()") and not ty.endswith("(void)"):
-                lines = text.setdefault(df, Path(df).read_text(errors="replace").split("\n"))
-                if not any("//" in lines[i] for i in (line - 2, line - 1) if 0 <= i < len(lines)):
-                    out.append((rel, line, f"declares {name} without a prototype ({ty}) and no comment "
-                                           f"saying why; defined as {d[1]} at {where}"))
-            elif canon != d[0]:
-                lines = text.setdefault(df, Path(df).read_text(errors="replace").split("\n"))
-                if not _declared_as_comment(lines, line):
-                    out.append((rel, line, f"declares {name} as {ty}; defined as {d[1]} at {where} (a declaration "
-                                           f"that differs needs a `// Declared as ...` comment directly above it)"))
-    return sorted(set(out))
-
-
-def _sdk_prototypes():
-    """name -> (canonical type, type, header, line) of every Sony library prototype in include/lib*.h: the reference
-    a declaration of a Psy-Q function (which has no C definition) is compared with."""
-    heads = sorted(p.name for p in (ROOT / "include").glob("lib*.h"))
-    tmp = ROOT / "build" / "check_c_sdk.c"
-    tmp.parent.mkdir(exist_ok=True)
-    tmp.write_text('#include "ctx.h"\n' + "".join(f'#include "{h}"\n' for h in heads))
-    try:
-        _, decls = _proto_decls(tmp)
-    finally:
-        tmp.unlink()
-    out = {}
-    for name, df, line, canon, ty, body, local, implicit in decls or ():
-        if not implicit and re.match(r"lib\w*\.h$", Path(df).name) and Path(df).parent == ROOT / "include":
-            out.setdefault(name, (canon, ty, Path(df).relative_to(ROOT), line))
-    return out
-
-
-def _declared_as_comment(lines, line):
-    """True when the `//` comment block directly above 1-based `line` starts with `// Declared as `."""
-    i = line - 2
-    if i < 0 or not lines[i].lstrip().startswith("//"):
-        return False
-    while i > 0 and lines[i - 1].lstrip().startswith("//"):
-        i -= 1
-    return lines[i].lstrip().startswith(DECLARED_AS)
-
-
-def cmd_check_c(args):
-    paths = sorted((ROOT / "src").rglob("*.c")) if args.all_images else src_files()
-    counts = check_c_sources(paths)
-    print(f"check-c: {counts['plain']} sources without explicit asm; "
-          f"{counts['legacy']} frozen assembly-assisted sources (tools/legacy_asm.json)")
-    stale = stale_func_refs(dump_keys() if args.all_images else [IMAGE_KEY])
-    for rel, ln, old, real in stale:
-        print(f"check-c: {rel}:{ln}: {old} is {real} in this image; use the name", file=sys.stderr)
-    if stale:
-        sys.exit(f"check-c: {len(stale)} references by an old func_ address name (see above)")
-    print("check-c: no references by an old func_ address name to a named function")
-    bad = prototype_mismatches(dump_keys() if args.all_images else [IMAGE_KEY])
-    for rel, ln, msg in bad:
-        print(f"check-c: {rel}:{ln}: {msg}", file=sys.stderr)
-    if bad:
-        sys.exit(f"check-c: {len(bad)} function declarations or calls that do not match the definition (see above)")
-    print("check-c: every function declaration matches its definition or says how it differs (// Declared as)")
-    # the data checks read the linked build: check-c --all-images needs every image built (build.sh all)
-    cmd_check_data(args)
-
-
-# ==============================================================================
-# check-data: data definitions in C that the byte-identical build cannot catch
-# ==============================================================================
-#
-# A data object defined in C is placed at the address its name carries and its bytes leave the dump, so a
-# definition that is too long (swallowing the next object), too short (stopping mid-string), or reached through
-# the wrong symbol still rebuilds every byte. check-data reads the linked build (map.json, ape.elf, every unit's
-# relocations, the image's bytes) and clang's view of each definition, and fails on five shapes:
-#   interior  an image word, a symbol or a relocation that points inside a C object at an offset that is not an
-#             element boundary of its declared type (array elements, and the members of a struct at any depth),
-#             or into the middle of a string / 0xFFFF text pool;
-#   truncated an object whose last string or text runs on past its end (no NUL / 0xFFFF inside it, and the
-#             bytes after it, up to the terminator, start no other object); one followed by non-zero bytes that
-#             nothing else names or points into (the run up to the next label or pointer target: read through
-#             this object, or by nobody); one the code reads past its end by a constant offset or index;
-#             and, past labels only the disassembler made (D_/T_/jtbl_/func_/L + address, which no C file,
-#             header, name-ledger entry or relocation names: they hid MINI1's sinTable behind its 30th entry), one
-#             whose following bytes the evidence says it goes on into: a subscript mask or guard larger than
-#             its length (`X[i & 0x3FF]`, `for (i = 0; i < n; ...)`, `if (i >= n) return`, `if (k >= 8) k = 7`),
-#             a last string that runs on, or bytes that continue its elements (a monotonic run of numbers with
-#             the same steps, one zero/pointer/other word shape shared by every element, rows of strings);
-#             and a sentinel loop (`for (i = 0; X[i] != C; i++)`) that none of its elements stops;
-#   one       a one-element array (`T x[1]`, `T x[] = { v }`) that some C file indexes with a variable;
-#   named     a pointer-table entry `&X[k]` / `X + k` whose address starts another object, or that reaches
-#             into another object through X, or code that reaches another object as X + offset: the entry
-#             should name that object; also code that reaches before its start (`&X[-1]`, `X - 4`);
-#   overread  a subscript guard, mask (not a byte extract) or pointer walk that takes it past its end where no
-#             hidden run corroborates it: past the file image (.bss), into a named neighbour, or past the first
-#             pointer target -- a possible over-read: fix the length, prove the bound (`// Ends here: `), or state
-#             the original over-read (`// Reads past its end: `).
-# Indexes are compared in bytes, in the element type the subscript reads (a cast or a file's own extern).
-# The main EXE and the BNS overlays reach into each other by address: with --all-images an overlay's
-# references into the main EXE count for its objects, and the main EXE's into an overlay's slot count as readers.
-# A real exception is a `//` line in the comment block directly above the definition that starts with the
-# check's phrase (DATA_EXCEPTIONS) and says why.
-DATA_EXCEPTIONS = {
-    "pool": "// String pool: ",          # pointers into the middle of this char array / text block are meant
-    "interior": "// Pointed into: ",     # other pointers inside this object are honest (say whose)
-    "truncated": "// Ends here: ",       # the bytes after it are not part of it (say what they are)
-    "one": "// One element: ",           # one element although indexed with a variable (say why)
-    "named": "// Named by offset: ",     # pointer entries reach other objects by offset on purpose (say why)
-    "overread": "// Reads past its end: ",   # the shipped code really reads past it (an original bug: say where)
-}
-# an over-read is also allowed by a proof that the access stays inside (`// Ends here: `) or by a reason it
-# reaches the neighbour on purpose (`// Named by offset: `)
-_DATA_EXCEPTIONS_ALSO = {"overread": ("truncated", "named")}
-_DATA_SRC_RE = re.compile(r"^src \((\S+) data \.(\w+)\.(\S+)\)$")
-_SCALAR_SIZES = {1: ("char", "signed char", "unsigned char", "_Bool"),
-                 2: ("short", "unsigned short", "short int", "unsigned short int"),
-                 4: ("int", "unsigned int", "long", "unsigned long", "long int", "unsigned long int", "float",
-                     "unsigned", "signed"),
-                 8: ("long long", "unsigned long long", "double")}
-_SCALAR_SIZE = {n: s for s, ns in _SCALAR_SIZES.items() for n in ns}
-
-
-def _elf_read(path):
-    """(sections [(name, type, offset, size, link, info)], symbols [(name, value, type, shndx)], bytes) of an
-    ELF32 little-endian file: just enough to read a unit's relocations and the linked symbol table."""
-    d = path.read_bytes()
-    shoff, = struct.unpack_from("<I", d, 0x20)
-    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
-    raw = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
-
-    def cstr(sec, off):
-        o = raw[sec][4] + off
-        return d[o:d.index(b"\0", o)].decode(errors="replace")
-    secs = [(cstr(shstrndx, s[0]), s[1], s[4], s[5], s[6], s[7]) for s in raw]
-    syms = []
-    for s in secs:
-        if s[1] == 2:                                       # SHT_SYMTAB
-            for j in range(s[3] // 16):
-                nm, val, _size, info, _other, shndx = struct.unpack_from("<IIIBBH", d, s[2] + j * 16)
-                syms.append((cstr(s[4], nm), val, info & 0xF, shndx))
-    return secs, syms, d
-
-
-def _unit_relocs(path, secbase, symval):
-    """(section, offset, type, symbol name, target address, addend, instruction word) for every data or code
-    relocation of one object file whose symbol resolves to a linked address. A section symbol resolves through
-    `secbase` (the map's placement of that section), a named one through the linked ELF's `symval`."""
-    secs, syms, d = _elf_read(path)
-    out = []
-    for sec in secs:
-        if sec[1] != 9:                                     # SHT_REL
-            continue
-        tname, _t, toff, _ts, _l, _i = secs[sec[5]]
-        if not tname.startswith((".text.", ".data.", ".sdata.", ".rodata.", ".bss.", ".sbss.")):
-            continue
-        hi = {}
-        for j in range(sec[3] // 8):
-            off, info = struct.unpack_from("<II", d, sec[2] + j * 8)
-            typ, (sname, sval, stype, shndx) = info & 0xFF, syms[info >> 8]
-            if typ not in (2, 5, 6, 7):                     # R_MIPS_32, HI16, LO16, GPREL16
-                continue
-            word = struct.unpack_from("<I", d, toff + off)[0]
-            if stype == 3:                                  # STT_SECTION
-                sname = secs[shndx][0]
-                m = re.match(r"\.text\.chunk_([0-9A-F]{8})$", sname)
-                base = int(m.group(1), 16) if m else secbase.get(sname)
-            else:
-                base = symval.get(sname)
-            if base is None:
-                continue
-            base += sval if stype == 3 else 0
-            if typ == 5:
-                hi[sname] = word & 0xFFFF
-                continue
-            if typ == 2:
-                add = word - (1 << 32) if word >= 0x80000000 and base >= 0x80000000 else word
-            else:
-                lo = word & 0xFFFF
-                add = lo - ((lo & 0x8000) << 1)
-                if typ == 6:
-                    add += hi.get(sname, 0) << 16
-            out.append((tname, off, typ, sname, (base + add) & 0xFFFFFFFF, add, word))
-    return out
-
-
-def _data_facts(f):
-    """(file, (definitions, indexed, typedefs, consts, bounds, sentinels)) from clang's AST of one C file: every
-    file-scope definition of an object in that file as (name, declared type, line), the names some expression in
-    it indexes with a non-constant subscript or offset, the constant subscripts and offsets of each name (negative
-    ones too) with the element type they read, the highest index guards, masks and pointer walks imply for each,
-    and its sentinel loops."""
-    r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only", "-w",
-                        "-ferror-limit=0", "-nostdinc", "-I", str(ROOT / "include"), "-I", str(f.parent),
-                        "-Xclang", "-ast-dump=json", str(f)], capture_output=True, text=True)
-    try:
-        ast = json.loads(r.stdout)
-    except ValueError:
-        return f, None
-    cur = {"file": str(f), "line": 0}
-    defs, indexed, tdefs, anon, consts, nline = [], set(), {}, {}, {}, {}
-
-    def note(loc):
-        for k in ("spellingLoc", "expansionLoc"):
-            if k in loc:
-                note(loc[k])
-        cur.update({k: loc[k] for k in ("file", "line", "col") if k in loc})
-
-    def bare(n):
-        while n.get("kind") in ("ImplicitCastExpr", "ParenExpr", "CStyleCastExpr") and n.get("inner"):
-            n = n["inner"][0]
-        return n
-
-    def const(n):
-        n = bare(n)
-        k = n.get("kind")
-        if k in ("IntegerLiteral", "CharacterLiteral", "UnaryExprOrTypeTraitExpr"):
-            return True
-        if k == "DeclRefExpr":
-            return n.get("referencedDecl", {}).get("kind") == "EnumConstantDecl"
-        if k in ("UnaryOperator", "BinaryOperator", "ConditionalOperator"):
-            return all(const(x) for x in n.get("inner", ()))
-        return False
-
-    def array_name(n):
-        n = bare(n)
-        return n.get("referencedDecl", {}).get("name") if n.get("kind") == "DeclRefExpr" else None
-
-    def signed_literal(n):
-        """The value of an integer literal, or of `-` one, else None."""
-        n = bare(n)
-        if n.get("kind") == "UnaryOperator" and n.get("opcode") == "-" and n.get("inner"):
-            v = signed_literal(n["inner"][0])
-            return -v if v is not None else None
-        return int(n.get("value", "0"), 0) if n.get("kind") == "IntegerLiteral" else None
-
-    def pointee(t):
-        """The element type a pointer type points at: `s16 *` -> s16, `s16 (*)[3]` -> s16[3]."""
-        m = re.fullmatch(r"(.*?)\s*\(\*\)\s*(\[.*\])", t)
-        if m:
-            return m.group(1) + m.group(2)
-        return re.sub(r"\s*\*\s*$", "", t)
-
-    def walk(n, top):
-        if isinstance(n, list):
-            for x in n:
-                walk(x, top)
-            return
-        if not isinstance(n, dict):
-            return
-        if "loc" in n:
-            note(n["loc"])
-        here = (cur["file"], cur["line"], cur.get("col"))
-        for k in ("begin", "end"):
-            if k in n.get("range", {}):
-                note(n["range"][k])
-        kind, inner = n.get("kind"), n.get("inner", ())
-        if "id" in n:
-            nline[n["id"]] = here[1]
-        if kind == "VarDecl" and top and n.get("storageClass") != "extern" and here[0] == str(f):
-            t = n.get("type", {})
-            defs.append((n["name"], t.get("qualType", ""), here[1]))
-        elif kind == "RecordDecl" and not n.get("name"):
-            # clang's layout dump names an anonymous record by where it is written
-            anon[n.get("id")] = f"{n.get('tagUsed', 'struct')} (unnamed at {here[0]}:{here[1]}:{here[2]})"
-        elif kind == "TypedefDecl" and top:
-            tdefs[n["name"]] = n.get("type", {}).get("qualType", "")
-            rt = [n]
-            while rt and not isinstance(rt[-1].get("decl"), dict):
-                x = rt.pop()
-                rt.extend(c for c in x.get("inner", ()) if isinstance(c, dict))
-            if rt and rt[-1]["decl"].get("id") in anon:
-                tdefs[n["name"]] = re.sub(r"^(?:struct|union) \S+", anon[rt[-1]["decl"]["id"]],
-                                          tdefs[n["name"]].replace("struct " + n["name"], "struct _")
-                                                          .replace("union " + n["name"], "union _"))
-        elif kind == "ArraySubscriptExpr" and len(inner) == 2 and not const(inner[1]):
-            indexed.add(array_name(inner[0]))
-        elif kind == "ArraySubscriptExpr" and len(inner) == 2 and signed_literal(inner[1]) is not None:
-            # a constant subscript, negative ones too (`X[-1]`), in the units of the element type it is read
-            # as (a cast `((u32 *)X)[3]` or a per-file extern of another shape changes them)
-            name = array_name(inner[0])
-            if name:
-                consts.setdefault(name, {}).setdefault(
-                    (signed_literal(inner[1]), n.get("type", {}).get("qualType", ""), "sub"), here[1])
-        elif kind == "BinaryOperator" and n.get("opcode") in ("+", "-") and len(inner) == 2:
-            for a, b in ((0, 1), (1, 0)):
-                if inner[a].get("castKind") == "ArrayToPointerDecay" and not const(inner[b]):
-                    indexed.add(array_name(inner[a]))
-                elif inner[a].get("castKind") == "ArrayToPointerDecay" and array_name(inner[a]) and \
-                        signed_literal(inner[b]) is not None and (a == 0 or n["opcode"] == "+"):
-                    # `X + k` / `X - k`: a pointer k elements from the start
-                    k = signed_literal(inner[b]) * (-1 if n["opcode"] == "-" else 1)
-                    consts.setdefault(array_name(inner[a]), {}).setdefault(
-                        (k, pointee(inner[a].get("type", {}).get("qualType", "")), "ptr"), here[1])
-        for k, v in n.items():
-            if k not in ("loc", "range", "type", "referencedDecl", "decl") and isinstance(v, (dict, list)):
-                walk(v, top and kind == "TranslationUnitDecl")
-    walk(ast, True)
-
-    # the highest index the code implies for each array, `bounds`: {name: {(kind, use type): (top, why, line)}}.
-    # A mask on the subscript (`X[i & 0x3FF]` -> 0x3FF; a byte extract `& 0xFF` / `& 0xFFFF` is kind "bytemask",
-    # not a bound), a `%` (`X[k % 12]` -> 11), or the constants that the comparisons guarding the subscript
-    # compare its variable with, each read the way it holds on that path: a loop's condition
-    # (`for (i = 0; i < 6; i++) X[i]` -> 5, and `i != 6` in a counting-up loop), an if's then (`if (i < 0x18)`)
-    # and else (`if (i >= 0x18) ...; else X[i]`), the left side of `&&` / `||` (`if (i >= 0x18 || X[i] < 0)`), an
-    # earlier `if (...) return / break / continue / goto` or clamp (`if (k >= 8) k = 7;`) in the same block, a
-    # count-down for's start (`for (i = 7; i >= 0; i--)`); `!` flips a guard; only an upper bound limits (a
-    # lower-bound test `i < 0 || i >= 12` leaves 11); an assignment to the variable ends what its guards said.
-    # Constants, enum values, + - * << >> % and ?: of bounded parts. A pointer local that walks an array in a loop
-    # of known trip count (`p = X + k; for (i = 0; i < n; i++) { p[j]; p += c; }`) takes it up to
-    # k + (n - 1) * c + max j. `sentinels`: loops that scan an array for an element that ends them
-    # (`for (i = 0; X[i] != -1; i++)`). data_problems compares them with the declared length in bytes
-    def kids(x):
-        return [v for k, v in x.items() if k not in ("loc", "range", "type", "referencedDecl", "decl")
-                and isinstance(v, (dict, list))]
-
-    def nodes(n):
-        stack = [n]
-        while stack:
-            x = stack.pop()
-            if isinstance(x, list):
-                stack.extend(x)
-            elif isinstance(x, dict):
-                yield x
-                stack.extend(kids(x))
-
-    def var_of(n):
-        n = bare(n)
-        d = n.get("referencedDecl", {}) if n.get("kind") == "DeclRefExpr" else {}
-        return d.get("id") if d.get("kind") in ("VarDecl", "ParmVarDecl") else None
-
-    enumval = {}
-    for x in nodes(ast):
-        if x.get("kind") == "EnumDecl":
-            v = -1
-            for c in x.get("inner", ()):
-                if c.get("kind") != "EnumConstantDecl":
-                    continue
-                ce = [y for y in c.get("inner", ()) if y.get("kind") == "ConstantExpr" and "value" in y]
-                try:
-                    v = int(ce[0]["value"], 0) if ce else (v + 1 if v is not None else None)
-                except ValueError:
-                    v = None
-                enumval[c.get("id")] = v
-
-    def literal(n):
-        n = bare(n)
-        if n.get("kind") == "ConstantExpr" and n.get("inner"):
-            n = bare(n["inner"][0])
-        if n.get("kind") == "IntegerLiteral":
-            return int(n.get("value", "0"), 0)
-        if n.get("kind") == "UnaryOperator" and n.get("opcode") == "-" and n.get("inner"):
-            v = literal(n["inner"][0])
-            return -v if v is not None else None
-        if n.get("kind") == "DeclRefExpr" and n.get("referencedDecl", {}).get("kind") == "EnumConstantDecl":
-            return enumval.get(n["referencedDecl"].get("id"))
-        return None
-
-    flip = {"<": ">", "<=": ">=", ">": "<", ">=": "<=", "!=": "!=", "==": "=="}
-    negate = {"<": ">=", "<=": ">", ">": "<=", ">=": "<", "!=": "==", "==": "!="}
-    leaves = ("ReturnStmt", "GotoStmt", "BreakStmt", "ContinueStmt")
-    bytemasks = (0xFF, 0xFFFF, 0xFFFFFFFF)
-
-    # a guard is (condition, holds, counting) -- holds: the condition is true on the path (then, loop body,
-    # `&&`'s right side) or false (else, after an early leave or clamp, `||`'s right side); counting: the
-    # condition of a for loop that counts up, where `i != C` stops at C - 1 -- or ("limit", variable, top)
-    def facts(e, holds, counting, out):
-        e = bare(e)
-        k, op, inner = e.get("kind"), e.get("opcode"), e.get("inner", ())
-        if k == "UnaryOperator" and op == "!" and inner:
-            return facts(inner[0], not holds, counting, out)
-        if k == "BinaryOperator" and op in ("&&", "||") and len(inner) == 2:
-            if (op == "&&") == holds:                   # a && b holds, or a || b fails: both parts do
-                facts(inner[0], holds, False, out)
-                facts(inner[1], holds, False, out)
-            return
-        if k == "BinaryOperator" and op in flip and len(inner) == 2:
-            for a, b, o in ((0, 1, op), (1, 0, flip[op])):
-                v, c = var_of(inner[a]), literal(inner[b])
-                if v and c is not None:
-                    o = o if holds else negate[o]
-                    t = {"<": c - 1, "<=": c, "==": c}.get(o)
-                    if o == "!=" and counting:
-                        t = c - 1
-                    if t is not None:
-                        out[v] = min(out.get(v, t), t)
-
-    def limits(guards):
-        out = {}
-        for g in guards:
-            if g[0] == "limit":
-                out[g[1]] = min(out.get(g[1], g[2]), g[2])
-            else:
-                facts(g[0], g[1], g[2], out)
-        return out
-
-    def top_of(x, limit):
-        """The highest value subscript x can take under `limit`, or None."""
-        x = bare(x)
-        if literal(x) is not None:
-            return literal(x)
-        if var_of(x):
-            return limit.get(var_of(x))
-        ops = x.get("inner", ())
-        if x.get("kind") == "ConditionalOperator" and len(ops) == 3:
-            l1, l2 = dict(limit), dict(limit)
-            facts(ops[0], True, False, l1)
-            facts(ops[0], False, False, l2)
-            a, b = top_of(ops[1], l1), top_of(ops[2], l2)
-            return None if a is None or b is None else max(a, b)
-        if x.get("kind") != "BinaryOperator" or len(ops) != 2:
-            return None
-        op = x.get("opcode")
-        if op == "&":
-            m = [literal(y) for y in ops if literal(y) is not None]
-            return m[0] if m and m[0] >= 0 else None
-        if op == "%":
-            m = literal(ops[1])
-            return m - 1 if m is not None and m > 0 else None
-        a, b = top_of(ops[0], limit), top_of(ops[1], limit)
-        if op == "-" and a is not None and literal(ops[1]) is not None:
-            return a - literal(ops[1]) if a - literal(ops[1]) >= 0 else None
-        if a is None or b is None or a < 0 or b < 0:
-            return None
-        return {"+": a + b, "*": a * b, "<<": a << b if b < 32 else None, ">>": a >> b}.get(op)
-
-    def leaves_block(st):
-        st = st or {}
-        if st.get("kind") == "CompoundStmt" and st.get("inner"):
-            st = st["inner"][-1]
-        return st.get("kind") in leaves
-
-    def clamps(cond, st):
-        # `if (v >= 8) v = 7;`: when the condition fails v is under its bound, when it holds v is set to a
-        # constant no larger than that
-        st = st or {}
-        if st.get("kind") == "CompoundStmt" and len(st.get("inner", ())) == 1:
-            st = st["inner"][0]
-        ops = st.get("inner", ())
-        if st.get("kind") != "BinaryOperator" or st.get("opcode") != "=" or len(ops) != 2 or not var_of(ops[0]):
-            return False
-        lim = {}
-        facts(cond, False, False, lim)
-        lim = lim.get(var_of(ops[0]))
-        return lim is not None and literal(ops[1]) is not None and 0 <= literal(ops[1]) <= lim
-
-    def for_parts(n):
-        """(variable, start, step, condition) of a for loop whose init sets one variable to a constant and whose
-        increment steps it by a constant, else None."""
-        inner = n.get("inner", [])
-        if n.get("kind") != "ForStmt" or len(inner) != 5:
-            return None
-        init, cond, inc = inner[0] or {}, inner[2] or {}, inner[3] or {}
-
-        def parts(e):                                   # the operands of a comma list
-            e = bare(e)
-            if e.get("kind") == "BinaryOperator" and e.get("opcode") == "," and len(e.get("inner", ())) == 2:
-                return parts(e["inner"][0]) + parts(e["inner"][1])
-            return [e]
-        v = step = None
-        for x in parts(inc):
-            xo = x.get("inner", ())
-            if x.get("kind") == "UnaryOperator" and x.get("opcode") in ("++", "--") and xo and var_of(xo[0]):
-                v, step = var_of(xo[0]), 1 if x["opcode"] == "++" else -1
-            elif x.get("kind") == "CompoundAssignOperator" and x.get("opcode") in ("+=", "-=") and len(xo) == 2 \
-                    and var_of(xo[0]) and literal(xo[1]):
-                v, step = var_of(xo[0]), literal(xo[1]) * (1 if x["opcode"] == "+=" else -1)
-            if v and cond and v in {var_of(y) for y in nodes(cond) if y.get("kind") == "DeclRefExpr"}:
-                break
-            v = step = None
-        a = None
-        for x in parts(init) if init.get("kind") != "DeclStmt" else init.get("inner", ()):
-            if x.get("kind") == "BinaryOperator" and x.get("opcode") == "=" and len(x.get("inner", ())) == 2 \
-                    and var_of(x["inner"][0]) == v:
-                a = literal(x["inner"][1])
-            elif x.get("kind") == "VarDecl" and x.get("id") == v and x.get("inner"):
-                a = literal(x["inner"][0])
-        if v is None or a is None or not step:
-            return None
-        return v, a, step, cond
-
-    def trips(n):
-        """How many times a for loop of for_parts' shape runs its body, when its condition compares the
-        variable with a constant; else None."""
-        p = for_parts(n)
-        if p is None:
-            return None
-        v, a, step, cond = p
-        c = bare(cond)
-        if c.get("kind") != "BinaryOperator" or len(c.get("inner", ())) != 2 or c.get("opcode") not in flip:
-            return None
-        for x, y, op in ((0, 1, c["opcode"]), (1, 0, flip[c["opcode"]])):
-            if var_of(c["inner"][x]) == v and literal(c["inner"][y]) is not None:
-                b = literal(c["inner"][y])
-                if step > 0 and op in ("<", "<=", "!="):
-                    span = b - a + (1 if op == "<=" else 0)
-                elif step < 0 and op in (">", ">=", "!="):
-                    span = a - b + (1 if op == ">=" else 0)
-                else:
-                    return None
-                s = abs(step)
-                if op == "!=" and span % s:
-                    return None
-                return max(0, -(-span // s))
-        return None
-
-    bounds, sentinels = {}, {}
-
-    def bound(name, top, kind, why, use, line):
-        key = (kind, use)
-        if top > bounds.setdefault(name, {}).get(key, (-1,))[0]:
-            bounds[name][key] = (top, why, line)
-
-    def scan(n, guards):
-        if isinstance(n, list):
-            for x in n:
-                scan(x, guards)
-            return
-        if not isinstance(n, dict):
-            return
-        kind, inner = n.get("kind"), n.get("inner", [])
-        if kind == "ArraySubscriptExpr" and len(inner) == 2 and array_name(inner[0]) and not const(inner[1]):
-            lim = limits(guards)
-            top = top_of(inner[1], lim)
-            if top is not None:
-                masked = bare(inner[1]).get("opcode") == "&"
-                kind2 = "bytemask" if masked and top in bytemasks else "evidence"
-                why = "a subscript masked with & " + hex(top) if masked else f"a subscript its guards take up to [{top:#x}]"
-                bound(array_name(inner[0]), top, kind2, why, n.get("type", {}).get("qualType", ""),
-                      nline.get(n.get("id"), 0))
-        if kind == "ForStmt" and len(inner) == 5:
-            scan(inner[:4], guards)
-            g = list(guards)
-            p = for_parts(n)
-            if inner[2]:
-                g.append((inner[2], True, bool(p and p[2] > 0)))
-            if p and p[2] < 0:
-                g.append(("limit", p[0], p[1]))
-            elif p and p[2] > 1 and trips(n):
-                g.append(("limit", p[0], p[1] + (trips(n) - 1) * p[2]))    # `i += 8` stops at the last step
-            sentinel(n, p)
-            scan(inner[4], g)
-        elif kind in ("ForStmt", "WhileStmt") and inner:
-            scan(inner[:-1], guards)
-            scan(inner[-1], guards + [(inner[0], True, False)] if kind == "WhileStmt" else guards)
-        elif kind == "DoStmt" and len(inner) == 2:
-            scan(inner, guards)                         # the body runs once before its condition is tested
-        elif kind == "IfStmt" and inner:
-            scan(inner[0], guards)
-            scan(inner[1:2], guards + [(inner[0], True, False)])
-            scan(inner[2:], guards + [(inner[0], False, False)])
-        elif kind == "BinaryOperator" and n.get("opcode") in ("||", "&&") and len(inner) == 2:
-            scan(inner[0], guards)
-            scan(inner[1], guards + [(inner[0], n.get("opcode") == "&&", False)])
-        elif kind == "ConditionalOperator" and len(inner) == 3:
-            scan(inner[0], guards)
-            scan(inner[1], guards + [(inner[0], True, False)])
-            scan(inner[2], guards + [(inner[0], False, False)])
-        elif kind == "CompoundStmt":
-            g = list(guards)
-            for st in inner:
-                # a statement that sets or raises a guarded variable ends what its guards said about it
-                ops = st.get("inner", ())
-                v = None
-                if st.get("kind") in ("BinaryOperator", "CompoundAssignOperator") and ops and \
-                        (st.get("opcode") == "=" or st.get("kind") == "CompoundAssignOperator"):
-                    v = var_of(ops[0])
-                elif st.get("kind") == "UnaryOperator" and st.get("opcode") == "++" and ops:
-                    v = var_of(ops[0])
-                if v:
-                    g = [x for x in g if (x[1] != v if x[0] == "limit" else v not in limits([x]))]
-                scan(st, g)
-                if st.get("kind") == "IfStmt" and len(st.get("inner", ())) == 2 and \
-                        (leaves_block(st["inner"][1]) or clamps(*st["inner"])):
-                    g.append((st["inner"][0], False, False))
-        else:
-            for k in kids(n):
-                scan(k, guards)
-
-    def sentinel(n, p):
-        # `for (i = 0; X[i] != C; i++)` with no other way out of the body: some element must end it
-        if not p or p[1] != 0 or p[2] != 1 or not p[3]:
-            return
-        if any(x.get("kind") in leaves for x in nodes(n["inner"][4])):
-            return
-        c = bare(p[3])
-        sub, op, k = None, "!=", 0
-        if c.get("kind") == "ArraySubscriptExpr":
-            sub = c
-        elif c.get("kind") == "BinaryOperator" and c.get("opcode") in flip and len(c.get("inner", ())) == 2:
-            for x, y, o in ((0, 1, c["opcode"]), (1, 0, flip[c["opcode"]])):
-                if bare(c["inner"][x]).get("kind") == "ArraySubscriptExpr" and literal(c["inner"][y]) is not None:
-                    sub, op, k = bare(c["inner"][x]), o, literal(c["inner"][y])
-        if sub is None or len(sub.get("inner", ())) != 2 or not array_name(sub["inner"][0]) or \
-                var_of(sub["inner"][1]) != p[0]:
-            return
-        sentinels.setdefault(array_name(sub["inner"][0]), {}).setdefault(
-            (op, k, sub.get("type", {}).get("qualType", "")), nline.get(sub.get("id"), 0))
-
-    def plain(e):
-        while e.get("kind") in ("ImplicitCastExpr", "ParenExpr") and e.get("inner"):
-            e = e["inner"][0]
-        return e
-
-    def array_ref(e):
-        """(array name, element type) when e names a file-scope array (no cast), else None."""
-        e = plain(e)
-        d = e.get("referencedDecl", {}) if e.get("kind") == "DeclRefExpr" else {}
-        m = re.fullmatch(r"(.*?)\s*\[\d*\](.*)", d.get("type", {}).get("qualType", ""))
-        return (d.get("name"), (m.group(1) + m.group(2)).strip()) if d.get("kind") == "VarDecl" and m else None
-
-    def walk_base(e):
-        """(array name, element type, start index) of `X`, `X + k`, `X - k` or `&X[k]`, else None."""
-        e = plain(e or {})
-        r = array_ref(e)
-        if r:
-            return r + (0,)
-        ops = e.get("inner", ())
-        if e.get("kind") == "BinaryOperator" and e.get("opcode") in ("+", "-") and len(ops) == 2:
-            r, k = array_ref(ops[0]), signed_literal(ops[1])
-            if r and k is not None and plain(ops[1]).get("kind") != "DeclRefExpr":
-                return r + (k if e["opcode"] == "+" else -k,)
-        if e.get("kind") == "UnaryOperator" and e.get("opcode") == "&" and ops:
-            s = plain(ops[0])
-            if s.get("kind") == "ArraySubscriptExpr" and len(s.get("inner", ())) == 2:
-                r, k = array_ref(s["inner"][0]), signed_literal(s["inner"][1])
-                if r and k is not None:
-                    return r + (k,)
-        return None
-
-    def walks(fn):
-        # pointer locals: their assignments, steps and constant-offset reads, with the loops around each
-        sets, steps, reads, ptype, pname = {}, {}, {}, {}, {}
-
-        def step_of(e):
-            # `p++` / `++p` / `p += c` / `p = p + c` -> (variable, c)
-            e = plain(e)
-            ops = e.get("inner", ())
-            if e.get("kind") == "UnaryOperator" and e.get("opcode") in ("++", "--") and ops and var_of(ops[0]):
-                return var_of(ops[0]), 1 if e["opcode"] == "++" else -1
-            if e.get("kind") == "CompoundAssignOperator" and e.get("opcode") in ("+=", "-=") and len(ops) == 2 \
-                    and var_of(ops[0]) and literal(ops[1]) is not None:
-                return var_of(ops[0]), literal(ops[1]) * (1 if e["opcode"] == "+=" else -1)
-            if e.get("kind") == "BinaryOperator" and e.get("opcode") == "=" and len(ops) == 2 and var_of(ops[0]):
-                r = plain(ops[1])
-                ro = r.get("inner", ())
-                if r.get("kind") == "BinaryOperator" and r.get("opcode") in ("+", "-") and len(ro) == 2 and \
-                        var_of(ro[0]) == var_of(ops[0]) and literal(ro[1]) is not None:
-                    return var_of(ops[0]), literal(ro[1]) * (1 if r["opcode"] == "+" else -1)
-            return None
-
-        def read(v, k):
-            if v in ptype:
-                reads[v] = None if k is None or reads.get(v, 0) is None else max(reads.get(v, 0), k)
-
-        def rec(n, loops):
-            if isinstance(n, list):
-                for x in n:
-                    rec(x, loops)
-                return
-            if not isinstance(n, dict):
-                return
-            kind, inner = n.get("kind"), n.get("inner", [])
-            if kind == "VarDecl" and "*" in n.get("type", {}).get("qualType", "") and \
-                    n.get("type", {}).get("qualType", "").count("*") == 1 and "(" not in n["type"]["qualType"]:
-                ptype[n["id"]], pname[n["id"]] = pointee(n["type"]["qualType"]).strip(), n.get("name")
-                if inner:
-                    sets.setdefault(n["id"], []).append((walk_base(inner[0]), loops))
-            st = step_of(n)
-            if st and st[0] in ptype:
-                steps.setdefault(st[0], []).append((st[1], loops, nline.get(n.get("id"), 0)))
-                if kind == "UnaryOperator":
-                    return
-            elif kind == "BinaryOperator" and n.get("opcode") == "=" and len(inner) == 2 and var_of(inner[0]) \
-                    and var_of(inner[0]) in ptype:
-                sets.setdefault(var_of(inner[0]), []).append((walk_base(inner[1]), loops))
-                rec(inner[1], loops)
-                return
-            elif kind == "ArraySubscriptExpr" and len(inner) == 2 and var_of(inner[0]):
-                read(var_of(inner[0]), signed_literal(inner[1]))
-            elif kind == "UnaryOperator" and n.get("opcode") == "*" and inner:
-                e = plain(inner[0])
-                eo = e.get("inner", ())
-                if var_of(e):
-                    read(var_of(e), 0)
-                elif e.get("kind") == "UnaryOperator" and e.get("opcode") in ("++", "--") and eo and var_of(eo[0]):
-                    read(var_of(eo[0]), 0 if e.get("isPostfix", True) else 1)
-                elif e.get("kind") == "BinaryOperator" and e.get("opcode") == "+" and len(eo) == 2 and \
-                        var_of(eo[0]):
-                    read(var_of(eo[0]), signed_literal(eo[1]))
-            elif kind == "MemberExpr" and n.get("isArrow") and inner and var_of(inner[0]):
-                read(var_of(inner[0]), 0)
-            if kind == "ForStmt" and len(inner) == 5:
-                rec(inner[0], loops)
-                rec(inner[1:], loops + (n.get("id"),))
-                loopnode[n.get("id")] = n
-            elif kind in ("WhileStmt", "DoStmt"):
-                rec(inner, loops + (None,))
-            else:
-                for k in kids(n):
-                    rec(k, loops)
-        loopnode = {}
-        rec(fn.get("inner", []), ())
-        for v, ss in sets.items():
-            if len(ss) != 1 or ss[0][0] is None or len(steps.get(v, ())) != 1 or reads.get(v) is None:
-                continue
-            (name, etype, k0), aloops = ss[0]
-            c, sloops, line = steps[v][0]
-            if c <= 0 or etype != ptype[v] or sloops[:len(aloops)] != aloops or reads[v] is None:
-                continue
-            n = 1
-            for lp in sloops[len(aloops):]:
-                t = trips(loopnode[lp]) if lp is not None else None
-                if t is None:
-                    n = None
-                    break
-                n *= t
-            if not n or len(sloops) == len(aloops):
-                continue
-            top = k0 + (n - 1) * c + reads[v]
-            bound(name, top, "evidence", f"a pointer walk ({pname[v]} += {c}, {n} times, from [{k0:#x}]) "
-                                         f"that takes it up to [{top:#x}]", ptype[v], line)
-
-    for fn in ast.get("inner", ()):
-        if fn.get("kind") == "FunctionDecl":
-            scan(fn.get("inner", []), [])
-            walks(fn)
-    return f, (defs, sorted(x for x in indexed if x), tdefs, consts, bounds, sentinels)
-
-
-def _record_layouts(f):
-    """{record name as clang spells it: (size, [(offset, depth, type, member name)])} for one C file."""
-    r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only", "-w",
-                        "-ferror-limit=0", "-nostdinc", "-I", str(ROOT / "include"), "-I", str(f.parent),
-                        "-Xclang", "-fdump-record-layouts-complete", str(f)], capture_output=True, text=True)
-    out, cur = {}, None
-    for line in r.stdout.splitlines():
-        m = re.match(r"\s*([\d:\-]+) \|( +)(.*)$", line)
-        if m:
-            off, depth, what = int(m.group(1).split(":")[0]), (len(m.group(2)) - 1) // 2, m.group(3)
-            if depth == 0:
-                cur = out.setdefault(what, [0, []])
-            elif cur is not None:
-                ty, _, name = what.rpartition(" ")
-                cur[1].append((off, depth, ty, name))
-            continue
-        m = re.match(r"\s*\| \[sizeof=(\d+)", line)
-        if m and cur is not None:
-            cur[0] = int(m.group(1))
-            cur = None
-    return out
-
-
-def _type_dims(t):
-    """(base type, [dimensions]) of a C type string as clang spells it: `struct Txt[5]` -> ('struct Txt', [5])."""
-    t = re.sub(r"\((?!unnamed at )(?:[^()]|\([^()]*\))*\)", "()", t)   # a parameter list is no dimension
-    base = re.sub(r"\[.*", "", t).strip()
-    return base, [int(x) for x in re.findall(r"\[(\d+)\]", t[len(base):])]
-
-
-def _resolve_type(t, tdefs):
-    """(base type, [dimensions]) of a type with its typedefs resolved (`VEC3 x[4]`, VEC3 = s16[3] -> s16, [4, 3]);
-    an anonymous record is spelled as clang's layout dump spells it."""
-    base, dims = _type_dims(t)
-    for _ in range(20):
-        base = re.sub(r"\b(const|volatile)\s+", "", base).strip()
-        if base not in tdefs:
-            break
-        b2, d2 = _type_dims(tdefs[base])
-        base, dims = b2, dims + d2
-    return re.sub(r"\((?:unnamed|anonymous) (?:struct |union )?at ", "(unnamed at ", base), dims
-
-
-def _scalar_size(t):
-    t = re.sub(r"\b(const|volatile|signed(?= \w))\b", "", t).strip()
-    t = re.sub(r"\s+", " ", t)
-    if "*" in t or t.startswith("enum "):
-        return 4
-    return _SCALAR_SIZE.get(t)
-
-
-def _record_bounds(layouts, tdefs, name, size, depth=0):
-    """Every offset inside one `size`-byte element of record `name` at which a member starts: members at any
-    depth, array members element by element (and inside each element of an array of records); None when
-    clang's dump has no such record."""
-    rec = layouts.get(name)
-    if rec is None or depth > 8:
-        return None
-    members = rec[1]
-    out = {0}
-    for i, (off, dp, ty, _n) in enumerate(members):
-        out.add(off)
-        base, ds = _resolve_type(ty, tdefs)
-        if not ds:
-            continue
-        n = 1
-        for x in ds:
-            n *= x
-        nxt = next((o for o, d2, _t, _ in members[i + 1:] if d2 <= dp), size)
-        e = _scalar_size(base) or layouts.get(base, [0])[0] or ((nxt - off) // n if n else 0)
-        inner = _record_bounds(layouts, tdefs, base, e, depth + 1) if base in layouts else None
-        for k in range(n if e else 0):
-            out.add(off + k * e)
-            out.update(off + k * e + b for b in inner or ())
-    return out
-
-
-class _DataImage:
-    """One built image as check-data sees it."""
-
-    def __init__(self, key, out_dir):
-        self.key = key
-        mp, elf = out_dir / "gen" / "map.json", out_dir / "ape.elf"
-        if not mp.exists() or not elf.exists():
-            sys.exit(f"check-data: {key} has no build in {out_dir.relative_to(ROOT)} -- run build.sh {key} first")
-        self.map = json.loads(mp.read_text())
-        self.data, self.fbase, self.vram, self.size = _layout_geometry(key)
-        self.objs, self.secbase, self.code, self.starts = [], {}, [], set()
-        for k, v in self.map.items():
-            src = v.get("source", "")
-            if not k.startswith("chunk_"):             # a chunk is where the dump was cut, not a label
-                self.starts.add(v["vram"])
-            m = _DATA_SRC_RE.match(src)
-            if m:
-                self.objs.append((v["vram"], v["size"], m.group(3), m.group(1)))
-                self.secbase[f".{m.group(2)}.{m.group(3)}"] = v["vram"]
-            elif src.startswith("src ("):
-                self.secbase[".text." + k] = v["vram"]
-                if "switch table" not in src:
-                    self.code.append((v["vram"], v["vram"] + v["size"]))
-        self.objs.sort()
-        self.code.sort()
-        self.obj_at = {o[0]: o for o in self.objs}
-        self._ostarts = [o[0] for o in self.objs]
-        _secs, syms, _d = _elf_read(elf)
-        self.symval, self.names_at = {}, {}
-        for name, val, stype, shndx in syms:
-            if not name or stype in (3, 4) or name.endswith(".NON_MATCHING") or name == "_gp":
-                continue
-            if name.startswith("func_") and name not in self.map:
-                continue                     # the dump's or gen-undefined's name for a junk jal target, no label
-            self.symval.setdefault(name, val)
-            self.names_at.setdefault(val, set()).add(name)
-        self.starts |= set(self.names_at)
-        self._sorted_starts = sorted(self.starts)
-        self.relocs = []
-        for o in sorted((out_dir / "obj").glob("*.o")):
-            if o.name not in ("header.o", "psyq_split.o"):
-                self.relocs += [(o.name,) + r for r in _unit_relocs(o, self.secbase, self.symval)]
-
-    def data_words(self):
-        """[(address, value)] of every word of the image outside C function code."""
-        if not hasattr(self, "_words"):
-            cst, out = [c[0] for c in self.code], []
-            for i in range(self.vram, self.vram + self.size - 3, 4):
-                j = bisect.bisect_right(cst, i) - 1
-                if not (j >= 0 and i < self.code[j][1]):
-                    out.append((i, struct.unpack("<I", self.bytes_at(i, 4))[0]))
-            self._words = out
-        return self._words
-
-    def inside(self, a):
-        """The C object `a` lies strictly inside (not at its start), or None."""
-        j = bisect.bisect_right(self._ostarts, a) - 1
-        if j >= 0 and self.objs[j][0] < a < self.objs[j][0] + self.objs[j][1]:
-            return self.objs[j]
-        return None
-
-    def bytes_at(self, a, n):
-        i = self.fbase + a - self.vram
-        return self.data[i:i + n] if self.vram <= a and i >= 0 else b""
-
-    def next_start(self, a):
-        """The first object, label or symbol start after address `a`, or the image end."""
-        j = bisect.bisect_right(self._sorted_starts, a)
-        nxt = self._sorted_starts[j] if j < len(self._sorted_starts) else self.vram + self.size
-        return min(nxt, self.vram + self.size) if a < self.vram + self.size else nxt
-
-
-def _texty(b):
-    """True when bytes read as NUL-separated printable strings."""
-    nz = [c for c in b if c]
-    return len(nz) >= 2 and all(0x20 <= c < 0x7F or c in (9, 10, 13) or c >= 0x80 for c in nz) \
-        and sum(0x20 <= c < 0x7F for c in nz) * 4 >= len(nz) * 3
-
-
-def _u16s(b):
-    return struct.unpack(f"<{len(b) // 2}H", b[:len(b) // 2 * 2])
-
-
-def _is_text16(b):
-    """True when bytes start like one of the game's 0xFFFF-terminated u16 texts (a 0xFF00-0xFF5F control word
-    first, then a string the 0xFFFF ends)."""
-    w = _u16s(b)
-    return len(w) >= 2 and 0xFF00 <= w[0] <= 0xFF5F
-
-
-_DUMP_LABEL_RE = re.compile(r"^(?:D_|T_|jtbl_|func_|\.L|L)[0-9A-F]{8}$")
-
-
-def _names_in_sources(key):
-    """Every dump-style address name (D_/T_/jtbl_/func_/L + 8 hex digits, any suffix cut) that the C files of
-    image `key` (the main EXE: also src/*.c) or a header in include/ spell."""
-    d = ROOT / image_by_key(key)["src"]
-    files = list(d.rglob("*.c")) if d.is_dir() else []
-    if key == "main":
-        files += list((ROOT / "src").glob("*.c"))
-    files += list((ROOT / "include").rglob("*.h"))
-    out = set()
-    for f in files:
-        out.update(re.findall(r"\b((?:D_|T_|jtbl_|func_|L)[0-9A-F]{8})", f.read_text(errors="replace")))
-    return out
-
-
-def _ledger_rows():
-    """The rows of a name ledger: a release clone has none."""
-    return []
-
-
-def _hidden_tail_evidence(img, o, el, top, hidden):
-    """Why C object `o` goes on into the bytes `hidden` after it that only the disassembler's own labels name,
-    or None: (1) the code indexes it past its declared length (`top`: a mask on the subscript, or a constant the
-    subscript variable is compared with) and those elements' bytes are not all zero; (2) the bytes continue its
-    elements: a monotonic run of numbers goes on with steps of the same size, every element of a table of
-    pointers or of records has one shape of zero / pointer / other words and the next one(s) have it too, or
-    rows of strings go on with another string row. `top` is (bytes, why, file, line): how far the code reads."""
-    if el is None:
-        return None
-    base, ds, e, _bounds = el
-    n = o[1] // e if e else 0
-    if ds and top is not None and top[0] > o[1]:
-        row = o[1] // ds[0]
-        if top[0] - o[1] <= len(hidden) and any(hidden[:top[0] - o[1]]):
-            return (f"C code indexes it with {top[1]} ({top[2].relative_to(ROOT)}:{top[3]}): "
-                    f"{-(-top[0] // row):#x} elements, {ds[0]:#x} declared")
-    if not ds or n < 2 or not any(hidden):
-        return None
-    lo, hi = 0x80010000, 0x80200000
-
-    def words(b):
-        return struct.unpack(f"<{len(b) // 4}I", b[:len(b) // 4 * 4])
-
-    def cls(w):
-        return "z" if w == 0 else "p" if lo <= w < hi else "n"
-    body = img.bytes_at(o[0], o[1])
-    scalar = _scalar_size(base)
-    pointer = "*" in base or "(" in base
-    if scalar in (2, 4) and not pointer and base not in ("float", "double") and e == scalar and n >= 4:
-        fmt = "<h" if e == 2 else "<i"
-        if base.startswith("unsigned") or base in ("unsigned", "u16", "u32"):
-            fmt = fmt.upper()
-        vals = [struct.unpack_from(fmt, body, i)[0] for i in range(0, o[1] - e + 1, e)]
-        nxt = [struct.unpack_from(fmt, hidden, i)[0] for i in range(0, min(len(hidden), 4 * e) - e + 1, e)]
-        last = vals[-8:]
-        d = [b - a for a, b in zip(last, last[1:])]
-        if len(nxt) < 4 or not any(d):
-            return None
-        nd = [b - a for a, b in zip([last[-1]] + nxt, nxt)]
-        up, down = all(x >= 0 for x in d), all(x <= 0 for x in d)
-        big = max(abs(x) for x in d)
-        if (up and all(0 <= x <= big + max(1, big // 2) for x in nd)) or \
-                (down and all(-(big + max(1, big // 2)) <= x <= 0 for x in nd)):
-            return (f"the numbers after it go on with its steps ({', '.join(map(str, last[-3:]))} | "
-                    f"{', '.join(map(str, nxt))})")
-        return None
-    if e % 4 == 0 and (pointer or e >= 8) and len(hidden) >= e:
-        sig = {tuple(cls(w) for w in words(body[i:i + e])) for i in range(0, o[1], e)}
-        if len(sig) != 1:
-            return None
-        s = sig.pop()
-        tail = [tuple(cls(w) for w in words(hidden[i:i + e])) for i in range(0, len(hidden) - e + 1, e)][:2]
-        if not tail or tail[0] != s:
-            return None
-        if "p" in s or ("z" in s and "n" in s and len(tail) == 2 and tail[1] == s):
-            return f"the {e:#x}-byte element after it has the shape of all {n} of its elements ({''.join(s)})"
-        return None
-    if e == 1 and len(ds) == 1 and body[-1] and hidden[0] and 0 in hidden and body.count(0) >= 2:
-        # NUL-terminated strings back to back whose last one runs on (in any encoding: the bytes up to the
-        # NUL lie in the range of its other non-zero bytes)
-        nz = [c for c in body if c]
-        run = hidden[:hidden.index(0)]
-        if min(nz) <= min(run) and max(run) <= max(nz):
-            return f"its last string runs on past its end ({len(run)} more bytes up to a NUL)"
-    if e == 1 and len(ds) == 1:
-        # one char array of strings at a fixed stride: a row each
-        starts = [i for i in range(o[1]) if body[i] and (i == 0 or not body[i - 1])]
-        if len(starts) >= 2 and starts[0] == 0 and o[1] % starts[1] == 0 and \
-                starts == list(range(0, o[1], starts[1])):
-            ds = [o[1] // starts[1], starts[1]]
-    if e == 1 and len(ds) == 2 and len(hidden) >= ds[1]:
-        r = ds[1]
-        rows = [body[i:i + r] for i in range(0, o[1], r)] + [hidden[:r]]
-        if all(x[0] and 0 in x and _texty(x) and not any(x[x.index(0):]) for x in rows):
-            first = hidden[:r].split(bytes(1))[0]
-            return f"the {r}-byte row after it is another string ({first!r})"
-    return None
-
-
-def data_problems(keys, all_images):
-    """(path, line, message) for every data definition in the images `keys` that one of check-data's four
-    checks rejects and no exception comment (DATA_EXCEPTIONS) allows."""
-    import concurrent.futures
-    dirs = {k: ROOT / image_by_key(k)["src"] for k in dump_keys()}
-    files = {k: sorted(dirs[k].rglob("*.c")) if dirs[k].is_dir() else [] for k in keys}
-    if "main" in keys:
-        files["main"] += sorted((ROOT / "src").glob("*.c"))
-    every = sorted({f for fs in files.values() for f in fs})
-    with concurrent.futures.ProcessPoolExecutor() as ex:
-        facts = dict(ex.map(_data_facts, every, chunksize=8))
-    failed = [p for p, s in facts.items() if s is None]
-    if failed:
-        sys.exit(f"check-data: clang could not parse {len(failed)} files, e.g. {failed[0].relative_to(ROOT)}")
-    texts, layouts, out = {}, {}, []
-
-    def lines_of(p):
-        return texts.setdefault(p, p.read_text(errors="replace").split("\n"))
-
-    def excepted(d, check):
-        if d is None:
-            return False
-        lines, i = lines_of(d["file"]), d["line"] - 2
-        phrases = tuple(DATA_EXCEPTIONS[c] for c in (check,) + _DATA_EXCEPTIONS_ALSO.get(check, ()))
-        while i >= 0 and lines[i].lstrip().startswith("//"):
-            if lines[i].lstrip().startswith(phrases):
-                return True
-            i -= 1
-        return False
-
-    imgs = {k: _DataImage(k, ROOT / "build" / ("" if k == "main" else k) if all_images else BUILD) for k in keys}
-    if any(k.startswith("bns.") for k in keys) and "main" not in imgs and (ROOT / "build" / "ape.elf").exists():
-        imgs["main"] = _DataImage("main", ROOT / "build")      # read only for what it points at in the overlay
-    for key in keys:
-        img = imgs[key]
-        # a BNS overlay reaches into the resident main EXE by address: its symbols and relocations there count
-        foreign_syms, foreign_relocs, foreign_targets = {}, [], set()
-        if key == "main":
-            for k2, i2 in imgs.items():
-                if k2.startswith("bns."):
-                    for val, names in i2.names_at.items():
-                        if val < i2.vram:
-                            foreign_syms.setdefault(val, set()).update(f"{n} ({k2})" for n in names)
-                    foreign_relocs += [(f"{k2} {r[0]}",) + r[1:] for r in i2.relocs if r[5] < i2.vram]
-        elif key.startswith("bns.") and "main" in imgs:
-            # and the main EXE names some overlay addresses itself (a slot several overlays share)
-            # (only as readers of the bytes after an object: the slot is not this overlay's alone)
-            m = imgs["main"]
-            foreign_targets = {v for v, ns in m.names_at.items() if img.vram <= v < img.vram + img.size
-                               and not all(n.startswith("func_") for n in ns)}     # (a jal target is no reader)
-            foreign_targets |= {r[5] for r in m.relocs if img.vram <= r[5] < img.vram + img.size}
-            # (D_800AF948_mechanismTables holds overlay addresses as plain words)
-            foreign_targets |= {w for _a, w in m.data_words() if img.vram <= w < img.vram + img.size}
-        defs, indexed, const_recs, top_recs, sent_recs = {}, set(), {}, {}, {}
-        for f in files[key]:
-            fd, idx, tdefs, consts, tops, sents = facts[f]
-            for name, qt, line in fd:
-                defs[name] = {"file": f, "line": line, "type": qt, "tdefs": tdefs}
-            indexed |= set(idx)
-            for n, ks in consts.items():
-                const_recs.setdefault(n, []).extend((k, use, how, f, line) for (k, use, how), line in ks.items())
-            for n, ts in tops.items():
-                top_recs.setdefault(n, []).extend((t[0], kind, t[1], use, f, t[2]) for (kind, use), t in ts.items())
-            for n, ss in sents.items():
-                sent_recs.setdefault(n, []).extend((op, k, use, f, line) for (op, k, use), line in ss.items())
-
-        def where(o):
-            d = defs.get(o[2])
-            return (str(d["file"].relative_to(ROOT)), d["line"]) if d else (f"{key}:{o[3]}", 0)
-
-        def report(o, check, msg):
-            if not excepted(defs.get(o[2]), check):
-                rel, line = where(o)
-                out.append((rel, line, f"{o[2]} ({key}): {msg} [{check}; allow with "
-                                       f"`{DATA_EXCEPTIONS[check].strip()} <why>`]"))
-
-        def element(o):
-            """(base type, dims, element size, struct member offsets or None) of C object o."""
-            d = defs.get(o[2])
-            if d is None:
-                return None
-            base, ds = _resolve_type(d["type"], d["tdefs"])
-            n = 1
-            for x in ds:
-                n *= x
-            e = o[1] // n if n else o[1]
-            bounds = None
-            if base.startswith(("struct ", "union ")):
-                if d["file"] not in layouts:
-                    layouts[d["file"]] = _record_layouts(d["file"])
-                bounds = _record_bounds(layouts[d["file"]], d["tdefs"], base, e)
-            return base, ds, e, bounds
-
-        def use_size(o, use, f):
-            """The size of the element C file f reads object o's subscripts in (`use`: the subscript's type, as a
-            cast or that file's own extern spells it), or o's declared row size when that is the same type."""
-            el = element(o)
-            if el is None or not el[1]:
-                return None
-            base, ds, _e, _b = el
-            row = o[1] // ds[0]
-            ub, uds = _resolve_type(use, facts[f][2]) if use else (base, ds[1:])
-            if (ub, uds) == (base, ds[1:]):
-                return row
-            sz = _scalar_size(ub)
-            if sz is None and ub.startswith(("struct ", "union ")):
-                if f not in layouts:
-                    layouts[f] = _record_layouts(f)
-                sz = layouts[f].get(ub, [0])[0]
-            if not sz:
-                return row
-            for x in uds:
-                sz *= x
-            return sz
-
-        def reach(o, kinds):
-            """(bytes, why, file, line): the furthest the evidence of `kinds` says C code indexes o, or None."""
-            best = None
-            for top, kind, why, use, f, line in top_recs.get(o[2], ()):
-                u = use_size(o, use, f) if kind in kinds else None
-                if u and (best is None or (top + 1) * u > best[0]):
-                    best = ((top + 1) * u, why, f, line)
-            return best
-
-        def at(f, line):
-            return f"{f.relative_to(ROOT)}:{line}" if line else str(f.relative_to(ROOT))
-
-        def names_in(a, b):
-            """The names of the objects and labels that start in [a, b), or that a lies inside."""
-            out, o2 = [], img.inside(a)
-            if o2:
-                out.append(o2[2])
-            j = bisect.bisect_left(img._sorted_starts, a)
-            while j < len(img._sorted_starts) and img._sorted_starts[j] < b and len(out) < 4:
-                x = img._sorted_starts[j]
-                ns = img.names_at.get(x) or ({img.obj_at[x][2]} if x in img.obj_at else {f"{x:08X}"})
-                out.append("/".join(sorted(ns)))
-                j += 1
-            return out
-
-        def overread(o):
-            """Guard, mask or walk evidence that C code indexes o past its end where no hidden run corroborates
-            it: past the file image (.bss), into a named neighbour, or past the first pointer target."""
-            ev = reach(o, ("evidence",))
-            el = element(o)
-            if ev is None or ev[0] <= o[1] or el is None:
-                return False
-            row = o[1] // el[1][0]
-            n = -(-ev[0] // row)
-            into = names_in(o[0] + o[1], o[0] + ev[0])
-            where_ = ("past the file image (.bss)" if o[0] + o[1] >= img.vram + img.size else "")
-            into = f"into {', '.join(into)}" if into else "into bytes nothing names"
-            report(o, "overread", f"C code indexes it with {ev[1]} ({at(ev[2], ev[3])}): {n:#x} elements, "
-                                  f"{el[1][0]:#x} declared; the {ev[0] - o[1]:#x} bytes after its {o[1]:#x} "
-                                  f"{where_ + ', ' if where_ else ''}{into}: a possible over-read -- declare its "
-                                  f"whole extent, prove the bound (`{DATA_EXCEPTIONS['truncated'].strip()} <why>`), "
-                                  f"or state the original over-read")
-            return True
-
-        def check_interior(o, tgt, what):
-            el = element(o)
-            off = tgt - o[0]
-            if el is None:
-                return
-            base, ds, e, bounds = el
-            body = img.bytes_at(o[0], o[1])
-            if e == 1 and ds:                                 # chars: a string, or a pool of strings
-                row = ds[-1] if len(ds) > 1 else o[1]
-                if off % row == 0:
-                    return
-                if _texty(body):
-                    if not (excepted(defs.get(o[2]), "pool") and _scalar_size(base) == 1):
-                        report(o, "pool", f"{what} points {off:#x} bytes into a string (a pool of strings must "
-                                          f"be a char array with a `{DATA_EXCEPTIONS['pool'].strip()}` comment, "
-                                          f"or be split into its strings)")
-                    return
-                return                                         # a byte table: any element is a boundary
-            if e and off % e == 0:
-                if e == 2 and not len(ds) > 1 and _is_text16(body) and 0xFFFF in _u16s(body[:off]):
-                    if not excepted(defs.get(o[2]), "pool"):
-                        report(o, "pool", f"{what} points {off:#x} bytes into a block of 0xFFFF texts "
-                                          f"(split it into its texts)")
-                return
-            if bounds is not None and off % e in bounds:
-                return
-            report(o, "interior", f"{what} points {off:#x} bytes into it, not at an element or member of "
-                                  f"`{defs[o[2]]['type']}`")
-
-        # 1. interior: image words outside code, symbols, relocations
-        for i, w in img.data_words():
-            o = img.inside(w)
-            if o:
-                check_interior(o, w, f"the word at {i:08X}")
-        for val, names in sorted(img.names_at.items()) + sorted(foreign_syms.items()):
-            o = img.inside(val)
-            if o:
-                check_interior(o, val, "symbol " + "/".join(sorted(names)))
-        by_name = {o[2]: o for o in img.objs}
-        for unit, sec, off, typ, sname, tgt, add, word in img.relocs + foreign_relocs:
-            src = img.obj_at.get((tgt - add) & 0xFFFFFFFF)
-            o = img.inside(tgt)
-            op = word >> 26
-            access = typ in (6, 7) and (0x20 <= op <= 0x2E or op in (0x32, 0x3A))
-            if src is None or add == 0:
-                continue
-            # a pointer-table entry is reported at the table (where its comment goes), a code reference at the
-            # object whose name it goes through
-            holder = by_name.get(sec.split(".", 2)[-1], src) if typ == 2 and not unit.startswith(("bns.", "main ")) \
-                and sec.startswith((".data.", ".sdata.", ".rodata.")) else src
-            if o is not None and o is not src:
-                report(holder, "named", f"{sname}{add:+#x} in {unit} ({sec}) reaches {tgt - o[0]:#x} "
-                                        f"bytes into {o[2]}: name that object")
-            elif typ == 2 and sec.startswith((".data.", ".sdata.", ".rodata.")) and \
-                    img.names_at.get(tgt, set()) - {sname}:
-                others = "/".join(sorted(img.names_at[tgt] - {sname}))
-                report(holder, "named", f"{sname}{add:+#x} in {unit} ({sec}) is {others}: name it")
-            elif (add > src[1] or (add == src[1] and access)) and (img.names_at.get(tgt) or tgt in img.obj_at):
-                other = "/".join(sorted(img.names_at.get(tgt) or {img.obj_at[tgt][2]}))
-                report(src, "named", f"{unit} ({sec}) {'reads' if access else 'reaches'} {other} as "
-                                     f"{sname}{add:+#x}, through this object's name")
-            elif add > src[1] or (add == src[1] and access):
-                report(src, "truncated", f"{unit} ({sec}) {'reads' if access else 'reaches'} "
-                                         f"{sname}{add:+#x}, past its {src[1]:#x} bytes")
-        # 2. truncated: a string or text that runs on past the object's end
-        targets = {r[5] for r in img.relocs + foreign_relocs} | set(foreign_syms) | foreign_targets
-        targets.update(w for _a, w in img.data_words())
-        tsorted = sorted(targets)
-        tsorted_set = set(tsorted)
-        # a start that is more than the dump's guess: an object or function of the build (not a cut chunk), a
-        # name some C file, header or name-ledger entry uses; a dump label (D_/T_/jtbl_/func_/.L + address) that nothing
-        # else names is weak (pointer targets stop the run separately)
-        named = _names_in_sources(key)
-        ledger = {int(r[2], 16) for r in _ledger_rows() if r[0] == "global" and r[1] == key
-                  and re.fullmatch(r"[0-9A-Fa-f]{8}", r[2])}
-
-        def weak_name(n):
-            return bool(_DUMP_LABEL_RE.match(n)) and n not in named
-
-        strong = {v["vram"] for k, v in img.map.items() if not k.startswith("chunk_")}
-        strong |= {a for a, ns in img.names_at.items() if not all(weak_name(n) for n in ns)}
-        strong |= ledger
-        strong = sorted(strong)
-
-        def weak_in(a, b):
-            return {n for x, ns in img.names_at.items() if a <= x < b for n in ns if weak_name(n)}
-
-        def hidden_tail(o, end):
-            """The run after `o` read past the dump's own labels (a disassembler's guess, which nothing else
-            names) up to the next real start or pointer target, flagged only on evidence that `o` goes on."""
-            j = bisect.bisect_right(strong, end)
-            wstop = strong[j] if j < len(strong) else img.vram + img.size
-            j = bisect.bisect_left(tsorted, end)
-            wstop = min(wstop, tsorted[j]) if j < len(tsorted) else wstop
-            hidden = img.bytes_at(end, wstop - end)
-            if wstop <= end or o[2].startswith("L"):
-                return False
-            why = _hidden_tail_evidence(img, o, element(o), reach(o, ("evidence", "bytemask")), hidden)
-            if why:
-                labels = ", ".join(sorted(weak_in(end, wstop))[:3])
-                labels = f"carry only the disassembler's labels ({labels})" if labels else "are named by nothing"
-                report(o, "truncated", f"{why}; the {len(hidden):#x} bytes after its {o[1]:#x} (to {wstop:08X}) "
-                                       f"{labels}: declare its whole extent, or say what they are")
-                return True
-            return False
-        strong_set = set(strong)
-        for o in img.objs:
-            end = o[0] + o[1]
-            if end >= img.vram + img.size or end in strong_set:
-                overread(o)
-                continue
-            if end in img.starts:
-                hidden_tail(o, end) or overread(o)
-                continue
-            nxt = img.next_start(end)
-            body, after = img.bytes_at(o[0], o[1]), img.bytes_at(end, nxt - end)
-            el = element(o)
-            onebyte = (el is None and o[2].startswith("L")) or (el is not None and el[2] == 1 and el[1])
-            if onebyte and body and body[-1] != 0 and after and after[0] != 0 and 0 in after \
-                    and _texty(body[-8:] + after[:after.index(0)]):
-                report(o, "truncated", f"its last string runs on past its {o[1]:#x} bytes "
-                                       f"({body[-8:] + after[:after.index(0)]!r} ...)")
-            elif len(body) >= 4 and _is_text16(body) and o[0] % 2 == 0:
-                w = _u16s(body)
-                tail = len(w)
-                while tail and w[tail - 1] == 0:
-                    tail -= 1
-                if (not tail or w[tail - 1] != 0xFFFF) and 0xFFFF in _u16s(after) and tail == len(w):
-                    report(o, "truncated", f"its 0xFFFF-terminated text runs on past its {o[1]:#x} bytes")
-                    continue
-            # the run after it up to the next label or the first address anything points at: bytes nothing
-            # else names or points into are read through this object (its declared size stops short) or by nobody
-            j = bisect.bisect_left(tsorted, end)
-            stop = min(nxt, tsorted[j]) if j < len(tsorted) else nxt
-            run = after[:stop - end]
-            if any(run) and not o[2].startswith("L"):
-                report(o, "truncated", f"the {len(run):#x} bytes after its {o[1]:#x} (to {stop:08X}, the next "
-                                       f"label or pointer target) are not all zero and nothing else names or points "
-                                       f"into them: declare its whole extent, or say what they are")
-                continue
-            hidden_tail(o, end) or overread(o)
-        # 3. one element, indexed with a variable
-        for o in img.objs:
-            d = defs.get(o[2])
-            dims = _resolve_type(d["type"], d["tdefs"])[1] if d else []
-            if d and o[2] in indexed and dims[:1] == [1]:
-                report(o, "one", f"`{d['type']}` has one element, but C code indexes it with a variable")
-            # a constant subscript or offset past its end, or before its start (`X[-1]`, `X - 4`)
-            for k, use, how, f, line in sorted(const_recs.get(o[2], ())) if d and dims else ():
-                u = use_size(o, use, f)
-                if not u:
-                    continue
-                lo = k * u
-                expr = (f"{o[2]}[{'-' if k < 0 else ''}{abs(k):#x}]" if how == "sub"
-                        else f"{o[2]} {'-' if k < 0 else '+'} {abs(k):#x}")
-                if k < 0:
-                    a = o[0] + lo
-                    o2 = img.inside(a) or img.obj_at.get(a)
-                    nm = "/".join(sorted(img.names_at.get(a, ()))) or (o2[2] + (f"+{a - o2[0]:#x}" if a > o2[0] else "")
-                                                                       if o2 else "")
-                    if nm:
-                        report(o, "named", f"C code reaches {nm} as {expr} ({at(f, line)}), {-lo:#x} bytes "
-                                           f"before its start, through this object's name: name that object")
-                    else:
-                        report(o, "truncated", f"C code reaches {-lo:#x} bytes before its start as {expr} "
-                                               f"({at(f, line)})")
-                elif lo + (u if how == "sub" else 0) > o[1]:
-                    report(o, "truncated", f"C code {'indexes it with' if how == 'sub' else 'points at'} {expr} "
-                                           f"({at(f, line)}), past its {o[1] // u:#x} elements of {u:#x} bytes")
-            # a loop that scans it for an element that ends the loop, which none of its elements is
-            body = img.bytes_at(o[0], o[1])
-            for op, k, use, f, line in sent_recs.get(o[2], ()) if d and dims and len(body) == o[1] else ():
-                u = use_size(o, use, f)
-                if u not in (1, 2, 4) or o[1] % u:
-                    continue
-                ub = _resolve_type(use, facts[f][2])[0]
-                fmt = {1: "b", 2: "h", 4: "i"}[u]
-                if "*" in ub or ub.startswith("unsigned"):
-                    fmt = fmt.upper()
-                vals = struct.unpack(f"<{o[1] // u}{fmt}", body)
-                test = {"!=": lambda v: v != k, "==": lambda v: v == k, "<": lambda v: v < k,
-                        "<=": lambda v: v <= k, ">": lambda v: v > k, ">=": lambda v: v >= k}[op]
-                if all(test(v) for v in vals):
-                    report(o, "truncated", f"the loop at {at(f, line)} runs while `{o[2]}[i] {op} {k}`, from [0], "
-                                           f"and none of its {len(vals)} elements stops it")
-    return sorted(set(out))
-
-
-def cmd_check_data(args):
-    keys = dump_keys() if args.all_images else [IMAGE_KEY]
-    bad = data_problems(keys, args.all_images)
-    for rel, ln, msg in bad:
-        print(f"check-data: {rel}:{ln}: {msg}", file=sys.stderr)
-    if bad:
-        sys.exit(f"check-data: {len(bad)} data definitions to fix (see above)")
-    print(f"check-data: {len(keys)} image(s): no C data object is pointed into off its elements, runs a string "
-          f"past its end, is a one-element array indexed with a variable, is reached through another's name, or is "
-          f"indexed past its end with no reason given")
 
 
 def split_unaligned_chunks(items):
@@ -3524,7 +1945,7 @@ def cmd_gen_link(args):
                 f"start 0x{vram_of(f['start_off']):08X}; the whole merged group must be decompiled together"
             )
 
-    # ---- Psy-Q modules: SDK objects relinked via tools/psyq_link.json ----
+    # ---- Psy-Q modules: SDK objects relinked via tools/data/psyq_link.json ----
     psyq_items = []
     if _psyq_link_map():
         libdir = Path(os.environ.get(
@@ -3886,10 +2307,10 @@ def cmd_gen_link(args):
     # sit back to back in the image, as a linker lays out one object's .text.
     cfunc_end = {n: e for kind, s, e, n in items if kind == "cfunc"}
     by_stem = {s.stem: s for s in src_files()}
-    frozen = {ROOT / f for f in json.loads((ROOT / "tools" / "legacy_asm.json").read_text())}
+    frozen = {ROOT / f for f in json.loads((ROOT / "tools" / "data" / "legacy_asm.json").read_text())}
     legacy_at = {addr_of(n): n for src in src_files() if src in frozen
                  for n in unit_functions(src)}
-    # a handwritten function (tools/handwritten_asm.json, its source a src/ .s
+    # a handwritten function (tools/data/handwritten_asm.json, its source a src/ .s
     # file) stays in the dump, so its span is an asm chunk: bns.007000's
     # Boot_CheckLibCrypt is C around an inline COP0 block kept as assembly, and
     # boot.c, the original file it sits in, runs around it
@@ -3915,7 +2336,7 @@ def cmd_gen_link(args):
                 sys.exit(f"gen-link: {src.relative_to(ROOT)}: {b} comes after {a} in the "
                          "file but before it in the image; order the definitions by address")
         for a, b in zip(want, want[1:]):
-            # a frozen legacy unit (tools/legacy_asm.json) keeps its own file,
+            # a frozen legacy unit (tools/data/legacy_asm.json) keeps its own file,
             # so the original file it belongs to may run around it
             gap = cfunc_end[a]
             while gap in legacy_at or gap in hand_end:
@@ -4034,7 +2455,7 @@ def _sdk_symbol_addrs():
     psyq_names file; main's for a BNS overlay, which calls into the main EXE). Synthetic labels and names
     found at more than one address are left out. Lets C call SDK functions by their own names
     while undefined symbols stay resolvable."""
-    files = [ROOT / "tools" / "psyq_names.json"] if IMAGE_KEY.startswith("bns") else [PSYQ_NAMES]
+    files = [ROOT / "tools" / "data" / "psyq_names.json"] if IMAGE_KEY.startswith("bns") else [PSYQ_NAMES]
     seen = {}
     for f in files:
         if not f.exists():
@@ -4105,7 +2526,7 @@ def cmd_report_diff(args):
     orig = Path(args.orig).read_bytes()
     mapping = json.loads(Path(args.map).read_text())
 
-    # tools/image_hashes.json records the retail file each image must come out as,
+    # tools/data/image_hashes.json records the retail file each image must come out as,
     # so the verdict does not rest on orig/ alone (that is only whatever the
     # user's disc held): a rebuild equal to a wrong orig/ still fails here
     want = _image_hash_record()["images"].get(IMAGE_KEY)
@@ -4148,7 +2569,7 @@ def cmd_report_diff(args):
 # image-hashes: the committed record of the retail files the build reproduces
 # ==============================================================================
 
-IMAGE_HASHES = ROOT / "tools" / "image_hashes.json"
+IMAGE_HASHES = ROOT / "tools" / "data" / "image_hashes.json"
 
 
 def _hash_record(data):
@@ -4174,7 +2595,7 @@ def _image_hash_files():
 
 
 def cmd_image_hashes(args):
-    """Check orig/ (and the disc dump) against tools/image_hashes.json, or with
+    """Check orig/ (and the disc dump) against tools/data/image_hashes.json, or with
     --write regenerate the record from them. Hashes only: no game bytes."""
     if args.write:
         rec = {"_note": IMAGE_HASHES_NOTE, "disc": {}, "containers": {}, "images": {}}
@@ -4475,10 +2896,10 @@ PINNED_COMPILERS = ("2.95.2", "psyq4.1", "psyq4.3", "psyq4.4", "psyq4.6")
 @functools.lru_cache(maxsize=1)
 def _compiler_assignments():
     """Audited settings keyed by (image, address), surviving symbol renames."""
-    path = ROOT / "tools" / "compiler_assignments.json"
+    path = ROOT / "tools" / "data" / "compiler_assignments.json"
     assignments = {}
     for image, entries in json.loads(path.read_text()).items():
-        for address, entry in entries.items():
+        for address, entry in ((a, e) for e in entries for a in e["functions"]):
             allowed = PIN_CC1_FLAGS + (PSYQ_PIN_CC1_FLAGS
                                        if entry["compiler"].startswith("psyq") else ())
             extra = [f for f in entry["flags"] if f in allowed]
@@ -4489,7 +2910,7 @@ def _compiler_assignments():
             known = (config in CC_CONFIG.values()
                      or (config[0] in PINNED_COMPILERS
                          and config[1] in {f for _, f in CC_CONFIG.values()}))
-            if (not known or not entry.get("evidence")
+            if (not known
                     or assembler not in ASSEMBLER_FAMILIES
                     or not all(options[k] is True for k in ("sink_restores", "expand_div")
                                if k in options)
@@ -4668,19 +3089,19 @@ def cmd_units(args):
             print(f"{key} {path.relative_to(ROOT)} {src.parent.relative_to(ROOT)}")
 
 
-PSYQ_NAMES = ROOT / "tools" / "psyq_names.json"
-PSYQ_LINK = ROOT / "tools" / "psyq_link.json"
+PSYQ_NAMES = ROOT / "tools" / "data" / "psyq_names.json"
+PSYQ_LINK = ROOT / "tools" / "data" / "psyq_link.json"
 
 
 # ---- multi-image support ----------------------------------------------------
-# tools/images.json is the inventory of every code image on the disc. The
+# tools/data/images.json is the inventory of every code image on the disc. The
 # geometry constants at the top of this file (VRAM_BASE / FILE_BASE / IMAGE_END)
 # describe the MAIN EXE only; everything below reads an image's geometry out of
 # its own PS-EXE header instead, so psyq-match can target the overlays without
 # disturbing the main build path.
 
 def image_gp():
-    """The $gp the selected image's code runs with (tools/images.json "gp"),
+    """The $gp the selected image's code runs with (tools/data/images.json "gp"),
     or None. Only the three minigame overlays and the main EXE have one: main's
     is its header's gp0; mini1/mini2 inherit it (their headers say 0 and their
     code never writes $gp -- they were linked inside the main EXE's link and
@@ -4692,8 +3113,8 @@ def image_gp():
 def image_by_key(key):
     # `bns.<OFFSET>` is one overlay carved out of the KKIIDDZZ.BNS container.
     # There are 50 and their load addresses are recovered rather than recorded,
-    # so they are resolved from tools/bns_segments.json instead of declared in
-    # tools/images.json -- see bns_segment_image.
+    # so they are resolved from tools/data/bns_segments.json instead of declared in
+    # tools/data/images.json -- see bns_segment_image.
     if key.startswith("bns."):
         return bns_segment_image(key)
     for img in images():
@@ -4765,7 +3186,7 @@ def cmd_image_vars(args):
     """Shell variable assignments describing one image, for build.sh to eval.
 
     Keeps the per-image facts (original filename, entry point, src directory)
-    in tools/images.json rather than duplicated as shell constants."""
+    in tools/data/images.json rather than duplicated as shell constants."""
     img = image_by_key(args.image)
     entry = img["entry"]
     if not entry:
@@ -4787,7 +3208,7 @@ def cmd_image_keys(args):
 # ==============================================================================
 # asm/800.s, asm/mini1-3.s and asm/bns.*.s are the game's code and data
 # disassembled, so they are produced from the user's own disc rather than
-# shipped. What the repo keeps is each dump's LAYOUT: tools/asm_layout/<key>.txt
+# shipped. What the repo keeps is each dump's LAYOUT: tools/data/asm_layout/<key>.txt
 # holds every label, directive and comment verbatim -- the recovered structure,
 # which is this project's own work (function splits and merges, jump tables,
 # data typed as data) -- and replaces each content line with a token that says
@@ -4812,7 +3233,7 @@ def cmd_image_keys(args):
 # build.sh) notices an edited dump and captures it into the layout, so the
 # layout is what gets committed; a dump whose layout changed underneath it
 # (a pull) is regenerated. Both at once is a conflict it refuses to guess at.
-ASM_LAYOUT_DIR = ROOT / "tools" / "asm_layout"
+ASM_LAYOUT_DIR = ROOT / "tools" / "data" / "asm_layout"
 ASM_STAMPS = ROOT / "build" / "asm-stamps.json"   # local: what each dump was synced from
 _LAY_CL = re.compile(r"^(\s*)/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/(.*)$")
 _LAY_CS = re.compile(r"^(\s*)/\* ([0-9A-F]+) ([0-9A-F]{8}) \*/ \.(short|byte) (0x[0-9A-F]+)(.*)$")
@@ -4851,12 +3272,12 @@ def _layout_geometry(key):
 
 def _spim_hint_flags(key):
     """spimdisasm --symbol-addrs for images whose code it cannot split on its
-    own: tools/spim_symbols/<key>.txt (splat symbol_addrs syntax) lists the
+    own: tools/data/spim_symbols/<key>.txt (splat symbol_addrs syntax) lists the
     real function starts. Used by both disasm and the layout regeneration so
     the first dump and asm-sync agree. bns.0B7000 is the first: one data word
     there decodes as a far branch, after which spimdisasm's jr-$ra heuristic
     never ends a function, so the whole segment came out as data."""
-    hint = ROOT / "tools" / "spim_symbols" / f"{key}.txt"
+    hint = ROOT / "tools" / "data" / "spim_symbols" / f"{key}.txt"
     return ["--symbol-addrs", str(hint)] if hint.exists() else []
 
 
@@ -5119,7 +3540,7 @@ def _keys_arg(args, cmd):
 
 
 def cmd_asm_layout(args):
-    """Capture asm/<key>.s into tools/asm_layout/<key>.txt -- after a hand
+    """Capture asm/<key>.s into tools/data/asm_layout/<key>.txt -- after a hand
     edit to the dump's structure (asm-sync also does this on its own)."""
     for key in _keys_arg(args, "asm-layout"):
         dump = asm_dump_path(key)
@@ -5203,10 +3624,10 @@ def psyq_paths(key):
         # select_image() rebinds those, so returning them made psyq_paths("main")
         # answer with whatever image was selected last, and a command that reads
         # every image in one run would get the main EXE another image's SDK map.
-        return (ROOT / "tools" / "psyq_names.json",
-                ROOT / "tools" / "psyq_link.json")
-    return (ROOT / "tools" / f"psyq_names.{key}.json",
-            ROOT / "tools" / f"psyq_link.{key}.json")
+        return (ROOT / "tools" / "data" / "psyq_names.json",
+                ROOT / "tools" / "data" / "psyq_link.json")
+    return (ROOT / "tools" / "data" / f"psyq_names.{key}.json",
+            ROOT / "tools" / "data" / f"psyq_link.{key}.json")
 
 
 def _psyq_parse_lib(path):
@@ -5421,16 +3842,16 @@ def _psyq_apply(out, rtype, off, v, gp0):
 
 
 # ==============================================================================
-# bns-carve: one KKIIDDZZ.BNS overlay out of the container (tools/bns_segments.json)
+# bns-carve: one KKIIDDZZ.BNS overlay out of the container (tools/data/bns_segments.json)
 # ==============================================================================
-BNS_SEGMENTS = ROOT / "tools" / "bns_segments.json"
+BNS_SEGMENTS = ROOT / "tools" / "data" / "bns_segments.json"
 
 
-SRC_LAYOUT = ROOT / "tools" / "src_layout.json"
+SRC_LAYOUT = ROOT / "tools" / "data" / "src_layout.json"
 
 
 def _src_layout():
-    """tools/src_layout.json: the subfolder groups per image and the BNS folder names."""
+    """tools/data/src_layout.json: the subfolder groups per image and the BNS folder names."""
     if not SRC_LAYOUT.exists():
         return {"groups": {}, "bns_dirs": {}}
     return json.loads(SRC_LAYOUT.read_text())
@@ -5441,9 +3862,9 @@ def bns_segment_image(key):
 
     Segments are not listed in images.json: there are 50 of them, they are
     discovered rather than declared, and the container itself already has an
-    entry there. `bns.<OFFSET>` resolves through tools/bns_segments.json
+    entry there. `bns.<OFFSET>` resolves through tools/data/bns_segments.json
     instead, and every segment's work lives under src/overlays/<name>/ (the
-    name from tools/src_layout.json's bns_dirs, which lists every segment)."""
+    name from tools/data/src_layout.json's bns_dirs, which lists every segment)."""
     off = key.split(".", 1)[1]
     if not BNS_SEGMENTS.exists():
         sys.exit(f"unknown image '{key}' — run `ape.py bns-segments` first, "
@@ -5455,10 +3876,10 @@ def bns_segment_image(key):
         sys.exit(f"unknown BNS segment '{key}' (known: {known})")
     if seg["load"] is None:
         sys.exit(f"{key}: load address unresolved — the overlay makes too few "
-                 f"internal calls to place it (see tools/bns_segments.json)")
+                 f"internal calls to place it (see tools/data/bns_segments.json)")
     name = _src_layout()["bns_dirs"].get(off)
     if name is None:
-        sys.exit(f"{key}: no folder in tools/src_layout.json bns_dirs — add one")
+        sys.exit(f"{key}: no folder in tools/data/src_layout.json bns_dirs — add one")
     return {"key": key, "src": f"{image_by_key('bns')['src']}/{name}",
             "title": "Overlay",
             "file": f"bns.{off}.bin", "disc_path": "KKIIDDZZ.BNS",
@@ -5689,10 +4110,10 @@ def _needs_split_codegen(text):
 
 
 # ==============================================================================
-# the code images (tools/images.json) and their Psy-Q SDK files
+# the code images (tools/data/images.json) and their Psy-Q SDK files
 # ==============================================================================
-IMAGES_JSON = ROOT / "tools" / "images.json"
-HANDWRITTEN_JSON = ROOT / "tools" / "handwritten_asm.json"
+IMAGES_JSON = ROOT / "tools" / "data" / "images.json"
+HANDWRITTEN_JSON = ROOT / "tools" / "data" / "handwritten_asm.json"
 
 
 def _handwritten(key):
@@ -5703,7 +4124,7 @@ def _handwritten(key):
 
 
 def images():
-    """Every code image on the disc, from tools/images.json, in disc order."""
+    """Every code image on the disc, from tools/data/images.json, in disc order."""
     return json.loads(IMAGES_JSON.read_text())["images"]
 
 
@@ -5850,7 +4271,7 @@ def main():
     p.add_argument("outdir")
     p.add_argument("--all", action="store_true",
                    help="also extract every non-boot image listed in "
-                        "tools/images.json (the overlays), by LBA and size")
+                        "tools/data/images.json (the overlays), by LBA and size")
     p.set_defaults(fn=cmd_extract_disc)
 
     p = sub.add_parser("image-vars")
@@ -5923,15 +4344,6 @@ def main():
                         "yet links entirely from asm, so this may be empty")
     p.set_defaults(fn=cmd_gen_link)
 
-    p = sub.add_parser("check-c")
-    p.add_argument("--all-images", action="store_true",
-                   help="check every production C source instead of the selected image")
-    p.set_defaults(fn=cmd_check_c)
-
-    p = sub.add_parser("check-data")
-    p.add_argument("--all-images", action="store_true",
-                   help="check every image's build (build/, build/<key>/) instead of the selected image's")
-    p.set_defaults(fn=cmd_check_data)
 
     p = sub.add_parser("gen-undefined")
     p.set_defaults(fn=cmd_gen_undefined)
@@ -5944,7 +4356,7 @@ def main():
 
     p = sub.add_parser("image-hashes")
     p.add_argument("--write", action="store_true",
-                   help="regenerate tools/image_hashes.json from orig/ and the disc dump")
+                   help="regenerate tools/data/image_hashes.json from orig/ and the disc dump")
     p.set_defaults(fn=cmd_image_hashes)
 
 

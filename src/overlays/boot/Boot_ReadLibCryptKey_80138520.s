@@ -5,7 +5,7 @@
  * and writes the debug registers directly (mfc0/mtc0 on $3 BPC, $5 BDA and
  * $9 BDAM). T_8013xxxx are its alternate entry points; the D_ names at the
  * same addresses are those entries taken as data. Listed in
- * tools/handwritten_asm.json.
+ * tools/data/handwritten_asm.json.
  */
 
 .set noreorder

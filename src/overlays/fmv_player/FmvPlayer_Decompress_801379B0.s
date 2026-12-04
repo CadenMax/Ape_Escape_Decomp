@@ -14,7 +14,7 @@
  * (with its top bit set, 15 bits over two bytes), copying L + 3 bytes from
  * distance + 1 back. FmvPlayer_DecodeVlc_80137720 (fmv_vlc.c) calls it to unpack
  * the first code of every block, stored as two byte planes. Its object's
- * data, the VLC lookup table at 0x80137AB0, follows it. Listed in tools/handwritten_asm.json.
+ * data, the VLC lookup table at 0x80137AB0, follows it. Listed in tools/data/handwritten_asm.json.
  */
 
 .set noreorder

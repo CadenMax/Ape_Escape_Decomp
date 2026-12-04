@@ -5,7 +5,7 @@
 // D_800B3700_textWidths .. D_800B3880_esc0BGlyphOther) starts on a 16-byte boundary after 16 bytes of
 // padding, and its bss (the pen D_800DF8D0_textPos) is its own. The file name is
 // ours, from the Text_ prefix; no string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0
-// -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
+// -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/data/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"

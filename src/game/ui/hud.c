@@ -10,7 +10,7 @@
 // (Player_Damage and Hud_DrawMonkeyIcons among them, where the name family changes) have no data on either
 // side to rule a hidden boundary in or out. The file name is ours, from the Hud_ prefix; no string names it.
 // One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with
-// GNU as (tools/compiler_assignments.json).
+// GNU as (tools/data/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_StageClock_GetFreeze_8005DD64
 #define DECLARES_StoreImage

@@ -7,7 +7,7 @@
 // here, so only 1 of its function starts could begin an object unseen (16-aligned, no padding before it); the rodata
 // order ties it to the functions before, so it is one file as far as the layout shows. The file name is ours: no string in the
 // overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
-// for each of its functions (tools/compiler_assignments.json; CardMenu_DrawNameEntry alone needs -mhard-float, the
+// for each of its functions (tools/data/compiler_assignments.json; CardMenu_DrawNameEntry alone needs -mhard-float, the
 // others also build without it).
 #include "ctx.h"
 #include "card.h"

@@ -8,7 +8,7 @@
 // jtbl_800A61B0, and its data (D_800B22B0_linkedWindowItems) ends in 72 bytes of padding before the pause
 // file's 16-aligned D_800B2300_cheatCodes (a less certain end). The
 // file name is ours, from the DebugMenu_ prefix; no string names it. One setting builds the whole file: GCC
-// 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
+// 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/data/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"

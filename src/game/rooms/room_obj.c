@@ -12,7 +12,7 @@
 // the name family changes) have no data on either side to rule a hidden boundary in or out. The file name is
 // ours, from the RoomObj prefix; no string names it. It builds in two parts: RoomObjs_Update needs
 // -mhard-float (the loop-invariant hoisting pin), the rest the default register count
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"
 #include "roommodel.h"

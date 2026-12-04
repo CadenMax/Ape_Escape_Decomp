@@ -11,7 +11,7 @@
 // padding to a 16-byte object start that marks every padded edge in retail; the two functions are next to each other in
 // both builds. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float (the loop-invariant hoisting pin, which Zako_DebugDrawAreas needs) with GNU as
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_D_800E78A4_zakoMask
 #include "ctx.h"

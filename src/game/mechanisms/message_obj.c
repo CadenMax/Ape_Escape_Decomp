@@ -6,7 +6,7 @@
 // Effect_UpdateDebris, 1 before Ground_CountQuery at 0x80071D80); its bss (D_800BBD10_messageObjs) is its own.
 // The file name is ours, from the MessageObj_ prefix; no string names it. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with GNU as
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_MessageWindow_IsOpen_8008E01C
 #include "ctx.h"

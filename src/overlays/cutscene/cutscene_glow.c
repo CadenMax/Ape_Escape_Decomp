@@ -3,7 +3,7 @@
 // Cutscene_CmdTvScanlines_8013AFC0 end the object before it; 1 nop word pad it out to a 16-byte boundary, ending
 // the object. The file name is ours: no string in the overlay names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 #include "ctx.h"
 #include "inline_n.h"
 #include "game.h"

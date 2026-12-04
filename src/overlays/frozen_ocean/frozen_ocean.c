@@ -5,7 +5,7 @@
 // so only 12 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
-// for each of its functions (tools/compiler_assignments.json).
+// for each of its functions (tools/data/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_SetAllZonesPersistent_8004BD2C
 #define DECLARES_RotMatrixYXZ

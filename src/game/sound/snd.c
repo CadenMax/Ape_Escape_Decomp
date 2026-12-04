@@ -9,12 +9,13 @@
 // the functions use interleave across every 16-byte-aligned start from Snd_LookupProgram to Snd_SetReverbType; the 6
 // aligned starts after it (0x800A2380, 0x800A24C0, 0x800A2720, 0x800A2B50, 0x800A3100, 0x800A3650) have no data of
 // their own to test, and nothing marks a boundary at any of them. func_800A0BEC (Snd_LerpU8) at 0x800A0BEC stays its
-// own file: a frozen legacy source, tools/legacy_asm.json. It builds in two parts, because no single setting of this build reproduces the whole file:
-// Snd_EvNoteOn, Snd_AllocSEVoice, Snd_CtlVibratoRate, Snd_CtlPortamento, Snd_CtlVolume, Snd_CtlPan, Snd_CtlDamper,
-// Snd_CtlDataEntry, Snd_OpenSeq, Snd_SetTickRate (with Snd_GetActiveMask_800A23BC), Snd_SetBankSEVolume, Snd_StopOrPauseSeq and
-// Sound_StopAllSE need -mhard-float, and with it for the whole file Snd_UpdateVoices and Snd_StopSE change; both
-// parts use GCC 2.8.1 -O2 -G0 and GNU as. The file name is ours, from the Snd_ prefix; no string names it.
-// These are declared below as this file's shipped code needs them, not from their headers.
+// own file: a frozen legacy source, tools/data/legacy_asm.json. It builds in two parts, because no single setting of
+// this build reproduces the whole file: Snd_EvNoteOn, Snd_AllocSEVoice, Snd_CtlVibratoRate, Snd_CtlPortamento,
+// Snd_CtlVolume, Snd_CtlPan, Snd_CtlDamper, Snd_CtlDataEntry, Snd_OpenSeq, Snd_SetTickRate (with
+// Snd_GetActiveMask_800A23BC), Snd_SetBankSEVolume, Snd_StopOrPauseSeq and Sound_StopAllSE need -mhard-float, and with
+// it for the whole file Snd_UpdateVoices and Snd_StopSE change; both parts use GCC 2.8.1 -O2 -G0 and GNU as. The file
+// name is ours, from the Snd_ prefix; no string names it. These are declared below as this file's shipped code needs
+// them, not from their headers.
 #define DECLARES_EnableEvent
 #define DECLARES_Snd_LerpU8_800A0BEC
 #include "ctx.h"
@@ -2264,7 +2265,7 @@ s16 Snd_VoiceSpuVolume_800A0B44(u16 voice, u16 side) {
     return val;
 }
 
-// func_800A0BEC (0x800A0BEC, Snd_LerpU8) stays its own file: a frozen legacy source, tools/legacy_asm.json.
+// func_800A0BEC (0x800A0BEC, Snd_LerpU8) stays its own file: a frozen legacy source, tools/data/legacy_asm.json.
 void Snd_StepFades_800A0C44(u8 seq) {
     SndSeq *p;
     s16 count;

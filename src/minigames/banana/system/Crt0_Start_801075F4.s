@@ -5,7 +5,7 @@
  * `sltu $at` compare loop, loads the overlay's own $gp, then jumps to main()
  * at 0x80100DB8 (Banana_Main_80100DB8; it starts with main's 0x8820-byte frame
  * setup). Listed in
- * tools/handwritten_asm.json.
+ * tools/data/handwritten_asm.json.
  */
 
 .set noreorder

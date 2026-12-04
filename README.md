@@ -96,14 +96,12 @@ every image is byte-identical
 
 `bash build.sh` builds the main executable only; `bash build.sh mini1` (or `mini2`, `mini3`, `bns.<OFFSET>`) builds
 one other image. Each build compares its output with the original disc file and with the retail hashes in
-`tools/image_hashes.json`, and fails on any byte that differs. `python3 tools/ape.py image-hashes` checks your disc
+`tools/data/image_hashes.json`, and fails on any byte that differs. `python3 tools/ape.py image-hashes` checks your disc
 dump and the files extracted from it against the same record.
 
 Sony's Psy-Q SDK is not included. Without it, Sony's library code is assembled from the disassembly, and the result
 is still byte-identical. If you have the Psy-Q 4.5 SDK, put its `LIB` folder at `~/ape-tools/psyq/v45/LIB` (or set
 `PSYQ_LIBS`) and the build links Sony's own objects instead.
-
-If `clang` is installed, the build also checks that every data definition in C has the right shape and size.
 
 ## Play it
 
@@ -140,7 +138,7 @@ prompt.
 | `src/overlays/` | The 50 code blocks loaded from `KKIIDDZZ.BNS`: the title, menus, cutscenes and each stage's room code, one folder each |
 | `src/minigames/` | The three minigame executables: `ski_kidz_racing/` (MINI1), `specter_boxing/` (MINI2), `banana/` (MINI3, which the PAL game never launches) |
 | `include/` | The shared headers: structs, constants, and Sony's library declarations |
-| `tools/` | The build's helper (`ape.py`), its data files, the toolchain installer and the run and debug scripts |
+| `tools/` | `setup_toolchain.sh`, `run.sh` and `debug.sh` are the scripts to run; `ape.py` is the build's helper, and `data/` and `toolchain/` hold what it and the installer read |
 | `.vscode/` | Build, run and debug tasks |
 
 A file named after a function (`Ski_PlayBGM_8011E9FC.c`) holds that one function. A file with a plain name

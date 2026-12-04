@@ -11,7 +11,7 @@
 // (Monkey_Rand .. Monkey_IsHitReacting) read only data that later functions read too, which tests nothing, and nothing
 // marks a boundary at any of the 9 aligned starts among them (0x80033020, 0x800331D0, 0x80033240, 0x800335F0, 0x80033960, 0x80033B30, 0x80033C00,
 // 0x80033C20, 0x80033CA0). func_80036B98 at 0x80036B98 stays its own file: a frozen legacy source,
-// tools/legacy_asm.json. It builds in two parts, one per assembler, because no single setting of this build
+// tools/data/legacy_asm.json. It builds in two parts, one per assembler, because no single setting of this build
 // reproduces the whole file: Monkey_PlanTurn and Monkey_Think need MASPSX (the ASPSX 2.79 assembler, with its divide
 // expansion), every other function GNU as; both parts use GCC 2.8.1 -O2 -G0 -mhard-float, the whole file's setting.
 // The file name is ours, from the Monkey_ prefix; no string names it.
@@ -1870,7 +1870,7 @@ void Monkey_Hide_80036B44(void) {
     Monkey_SpawnPuff_800392BC();
 }
 
-// func_80036B98 (0x80036B98, after Monkey_Hide) stays its own file: a frozen legacy source, tools/legacy_asm.json.
+// func_80036B98 (0x80036B98, after Monkey_Hide) stays its own file: a frozen legacy source, tools/data/legacy_asm.json.
 void Monkey_SetDir8_80036BF0(s16 dir8) {
     Monkey *m = D_800B4DC8_curMonkey;
     m->dir.vx = 0;

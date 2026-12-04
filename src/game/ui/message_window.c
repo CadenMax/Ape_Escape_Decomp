@@ -4,7 +4,7 @@
 // layout: nop padding closes the text on both sides (3 words after Text_WidthUntil, 3 before SwingDoor_Init
 // at 0x8008E6A0); no data of its own. The file name is ours, from the MessageWindow_
 // prefix; no string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the
-// loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
+// loop-invariant hoisting pin) with GNU as (tools/data/compiler_assignments.json).
 #include "ctx.h"
 #include "pad.h"
 #include "game.h"

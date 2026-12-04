@@ -8,13 +8,13 @@
 #   maspsx          ASPSX-compatible assembler shim (needs python >= 3.10, via uv)
 #   spimdisasm      disassembler that turns the disc's code into asm/ on the first build (pinned, in a venv)
 #   gdb-mips        cross gdb for mipsel-none-elf, for APE_DEBUG=1 source debugging
-#   win32emu        runs 32-bit Windows console tools on Unicorn (tools/win32emu/win32emu.py)
+#   win32emu        runs 32-bit Windows console tools on Unicorn (tools/toolchain/win32emu.py)
 #   psyq-orig/4.1   Sony's original PsyQ 4.1 CC1PSX.EXE (24 MINI3 functions are pinned to it),
 #                   fetched from decomp.me's public compiler image
 #
 # Every download is pinned to an exact version and checked before use: tarballs
 # and release assets by the SHA-256 below, the maspsx clone by its commit, the
-# Python packages by tools/requirements-*.txt (uv --require-hashes), the PsyQ
+# Python packages by tools/toolchain/requirements-*.txt (uv --require-hashes), the PsyQ
 # image by its manifest digest, layer digest and the compiler's own hashes.
 # A mismatch stops the install and names the file.
 set -euo pipefail
@@ -188,7 +188,7 @@ if [ ! -x spimdisasm-venv/bin/singleFileDisasm ]; then
     echo "== installing spimdisasm $SPIMDISASM_VER =="
     "$UV" venv -q --python "$PY" spimdisasm-venv
     "$UV" pip install -q --python spimdisasm-venv/bin/python --require-hashes \
-        -r "$REPO/tools/requirements-spimdisasm.txt"
+        -r "$REPO/tools/toolchain/requirements-spimdisasm.txt"
 fi
 
 # --- win32emu + the original PsyQ 4.1 compiler (MINI3's pinned functions) ---
@@ -199,7 +199,7 @@ if [ ! -x win32emu/win32emu ]; then
     mkdir -p win32emu
     "$UV" venv -q --python "$PY" win32emu/venv
     "$UV" pip install -q --python win32emu/venv/bin/python --require-hashes \
-        -r "$REPO/tools/requirements-win32emu.txt"
+        -r "$REPO/tools/toolchain/requirements-win32emu.txt"
     cat > win32emu/win32emu <<'SH'
 #!/bin/bash
 # Run a 32-bit Windows console tool (Unicorn x86 emulation + Python KERNEL32): win32emu TOOL.EXE args...
@@ -208,7 +208,7 @@ exec "$here/venv/bin/python" "$here/win32emu.py" "$@"
 SH
     chmod +x win32emu/win32emu
 fi
-cp "$REPO/tools/win32emu/win32emu.py" win32emu/win32emu.py
+cp "$REPO/tools/toolchain/win32emu.py" win32emu/win32emu.py
 if [ ! -f psyq-orig/4.1/CC1PSX.EXE ]; then
     echo "== downloading PsyQ 4.1 CC1PSX.EXE (decomp.me compiler image) =="
     mkdir -p psyq-orig/4.1 && tmp="$(mktemp -d)"

@@ -12,8 +12,8 @@
 // object starts there. Inside, the leave-stage timer and state lie
 // below the stage-start state and timer, so Transition_StageStartInit .. Transition_LeaveStageUpdate are one object;
 // the aligned starts 0x80095020 and 0x80095110 have no data of their own to test, and nothing marks a boundary at
-// either. func_80095668 at 0x80095668 stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name
-// is ours, from the Transition_ prefix; no string names it.
+// either. func_80095668 at 0x80095668 stays its own file: a frozen legacy source, tools/data/legacy_asm.json. The file
+// name is ours, from the Transition_ prefix; no string names it.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Room_EntryShowsHud_80097700
 #include "ctx.h"
@@ -265,7 +265,7 @@ s32 Transition_LeaveStageUpdate_800955A4(void) {
     return 0;
 }
 
-// func_80095668 (0x80095668) stays its own file: a frozen legacy source, tools/legacy_asm.json.
+// func_80095668 (0x80095668) stays its own file: a frozen legacy source, tools/data/legacy_asm.json.
 s32 Transition_LeaveStageEnd_800956A8(void) {
     Game_Transition_8005D130(TRANSITION_RESULTS, D_800EC410_game.room, D_800EC410_game.entrance);
     return 0;

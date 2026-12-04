@@ -6,7 +6,7 @@
 // an object unseen (16-aligned, no padding before it); it shows nothing either way, so it is one file as far as the
 // layout shows. The file name is ours: no string in the overlay names a source file. One setting builds the whole
 // file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
-// (tools/compiler_assignments.json).
+// (tools/data/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_SetDrawMove

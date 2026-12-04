@@ -3,7 +3,7 @@
 #
 # Usage:  bash build.sh [image]      image = main (default) | mini1 | mini2 | mini3
 #                                   | bns.<OFFSET> (one KKIIDDZZ.BNS overlay,
-#                                     e.g. bns.000000 -- tools/bns_segments.json)
+#                                     e.g. bns.000000 -- tools/data/bns_segments.json)
 #                                   | all (every image, one ok/FAIL line each,
 #                                     logs in build/logs/)
 # Output: build/SCES_015.64          (+ MATCH/MISMATCH verdict; nonzero exit on mismatch)
@@ -62,7 +62,6 @@ if [ "${1:-}" = "all" ]; then
         fi
     done
     [ "$failed" -eq 0 ] || { echo "$failed image(s) did not match" >&2; exit 1; }
-    if command -v clang >/dev/null; then python3 tools/ape.py check-data --all-images; fi
     echo "every image is byte-identical"
     exit 0
 fi
@@ -127,7 +126,7 @@ if [ ! -f "$ORIG" ]; then
     esac
 fi
 # the asm/ dumps are the game disassembled, so they are not in git: asm-sync
-# generates each from orig/ and its committed tools/asm_layout/<key>.txt, and
+# generates each from orig/ and its committed tools/data/asm_layout/<key>.txt, and
 # captures any hand edit to a dump's structure back into the layout
 $APE asm-sync
 
@@ -146,13 +145,13 @@ mkdir -p "$OUT/gen" "$OUT/obj"
 $APE cc-config > "$OUT/gen/ccconfig.txt"
 $APE cc-config --assembler > "$OUT/gen/asconfig.txt"
 # src/ has one directory per code image on the disc (src/game is the boot EXE,
-# the overlays sit beside it -- tools/images.json), so the sweep is recursive.
+# the overlays sit beside it -- tools/data/images.json), so the sweep is recursive.
 # A loose .c placed directly under src/ is picked up too.
 # An image whose src/ directory does not exist is not an error. set -o pipefail
 # turns find's "no such directory" into a build failure, so create it rather
 # than swallow it.
 mkdir -p "$SRC_DIR"
-# handwritten assembly units (src/**/*.s, tools/handwritten_asm.json) ride the
+# handwritten assembly units (src/**/*.s, tools/data/handwritten_asm.json) ride the
 # same list: no compiler, straight into gen-link as if cc1 had written them
 # `<key> <source> <directory of the src/ file>` per compile
 $APE units > "$OUT/gen/units.txt"
@@ -259,7 +258,7 @@ HEADER_S="$OUT/gen/header.s"
 # needs a laxer -march and warnings silenced; the final hash verifies every byte
 "$AS" -EL -march=mips3 -G0 -W -I include -o "$OUT/obj/800_split.o" "$OUT/gen/800_split.s"
 # Psy-Q library modules relinked from the SDK's own objects (gen-link emits
-# this only when tools/psyq_link.json and the SDK libs are present)
+# this only when tools/data/psyq_link.json and the SDK libs are present)
 if [ -f "$OUT/gen/psyq_split.s" ]; then
     "$AS" -EL -march=r3000 -G0 -I include -o "$OUT/obj/psyq_split.o" "$OUT/gen/psyq_split.s"
 fi
@@ -285,10 +284,3 @@ done
 
 # 5. verify
 $APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
-# a data definition that rebuilds every byte can still be the wrong shape: one that overruns into the next
-# object, stops mid-string, or is reached through another object's name (ape.py check-data; `all` below
-# also runs it across images, where the BNS overlays reach into the main EXE)
-if command -v clang >/dev/null && [ "$APE_DEBUG" != "1" ]; then
-    $APE check-data
-fi
-

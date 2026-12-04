@@ -5,8 +5,8 @@
 // the data closes the object. Every object starts 16-aligned here, so only 2 of its function
 // starts could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way,
 // so it is one file as far as the layout shows. It runs around Boot_CheckLibCrypt_80136920, kept as handwritten
-// assembly (Boot_CheckLibCrypt_80136920.s, tools/handwritten_asm.json): C around an inline COP0 block, its own file
-// in this tree, part of this one in the original. The file name is ours: no string in the overlay names a source
+// assembly (Boot_CheckLibCrypt_80136920.s, tools/data/handwritten_asm.json): C around an inline COP0 block, its own
+// file in this tree, part of this one in the original. The file name is ours: no string in the overlay names a source
 // file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_CdIntToPos

@@ -4,7 +4,7 @@
 // the developers' original files, recovered from the link layout (nop padding on both sides: 2 words
 // after Sony's SetPriority, 2 before SetRCnt at 0x80014260, no boundary in between). It builds in two
 // parts: from Pad_Update on, the functions need -mhard-float (the loop-invariant hoisting pin) and the
-// ones before it the default register count (tools/compiler_assignments.json).
+// ones before it the default register count (tools/data/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_ApplyMatrixSV
 #define DECLARES_D_800A8B30_demoInput

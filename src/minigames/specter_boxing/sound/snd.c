@@ -12,9 +12,9 @@
 // has no copy here; function for function the code is MINI1's. Inside, the data the functions use interleave from Snd_EvSENoteOn to
 // Snd_CalcPan and from Snd_StepMasterFade to Snd_SetReverbType. Snd_LerpU8 is part of the
 // file here; the main EXE's copy is a frozen legacy source of its own. It builds in two parts: Snd_CtlSELoop needs
-// maspsx (where ASPSX 2.79 puts the load-delay nop; tools/compiler_assignments.json), and maspsx for the whole file
-// changes almost every other function; both parts use GCC 2.8.1 -O2 -G0. The file name is ours, from the main EXE's
-// file; no string names it.
+// maspsx (where ASPSX 2.79 puts the load-delay nop; tools/data/compiler_assignments.json), and maspsx for the whole
+// file changes almost every other function; both parts use GCC 2.8.1 -O2 -G0. The file name is ours, from the main
+// EXE's file; no string names it.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_EnableEvent
 #include "ctx.h"

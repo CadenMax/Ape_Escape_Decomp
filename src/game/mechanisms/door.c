@@ -8,7 +8,7 @@
 // 16-aligned function start inside it (SlideDoor_Init, where the name family changes) has no data on either
 // side to rule a hidden boundary in or out. The file name is ours, from SwingDoor / SlideDoor; no string
 // names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting
-// pin) with GNU as (tools/compiler_assignments.json).
+// pin) with GNU as (tools/data/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotMatrixZYX
 #include "ctx.h"
