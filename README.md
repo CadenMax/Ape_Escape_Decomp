@@ -147,23 +147,4 @@ A file named after a function (`Ski_PlayBGM_8011E9FC.c`) holds that one function
 in their original order: one of the developers' original source files, recovered from how the linker laid them out.
 Its header says what it covers and how it was told apart.
 
-## How names are written
-
-The game shipped without symbols, so the names here were chosen by this project.
-
-| Form | Example | What it is |
-|---|---|---|
-| `Subsystem_Name_ADDRESS` | `Monkey_SetAction_80033240` | A function, with the address it sits at in the game |
-| `D_ADDRESS_name` | `D_800EC2A0_player` | A global variable or table, with its address |
-| `UPPER_CASE` constants | `MONKEY_STATE_ACTIVE`, `GAME_MODE_TRAINING` | State values, flags and ids, in the header of the struct that holds them |
-| `field; // 0xNN ...` | `u8 state; // 0x71 ...` | A struct field, with its offset and what it does |
-| `func_ADDRESS`, `D_ADDRESS`, `unkNN` | `unk70` | Not named: nothing showed what it is |
-
-Sony's library functions keep Sony's names. Words in the developers' own debug text (`Zako` for an enemy, `Kakeru`
-for Spike) are kept where the game uses them.
-
-A name was given only when something showed what the thing does: watching it in the running game, the code itself,
-Sony's headers, or the game's own text. Comments say which, after the claim: (seen in game), (from the code),
-(Sony header), (game text). Where nothing settled a meaning, the address name stays.
-
 Spotted a wrong name or comment? Please open an issue with what you saw.
