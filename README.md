@@ -4,14 +4,14 @@ The source code of **Ape Escape** (PlayStation, Europe, SCES-01564), rebuilt in 
 
 This is a complete decompilation, made for preservation and study. Every function on the disc is accounted for:
 the game's own code is written in C that compiles back into the **exact same bytes** as the original, and the
-build checks every image byte for byte. Sony's library code is linked from Sony's SDK when you have it, and
+build checks every image byte for byte. The Psy-Q library code is linked from the SDK when you have it, and
 assembled from the disassembly when you don't. Six functions stay handwritten assembly, because no compiler
 produces their instructions.
 
 The game's disc, graphics, music and levels are not included: you need your own copy of the game. The source does
 contain the small tables, text and debug fonts that were part of the original program's code.
 
-This is a fan project. It is not affiliated with or endorsed by Sony Interactive Entertainment.
+This is an unofficial fan project.
 
 ## Progress
 
@@ -31,7 +31,7 @@ This is a fan project. It is not affiliated with or endorsed by Sony Interactive
 
 ### Names
 
-How each name was settled: by testing it in the running game, from Sony's SDK or the developers' own text, or from
+How each name was settled: by testing it in the running game, from the Psy-Q SDK or the developers' own text, or from
 the code.
 
 <!-- verified:begin -->
@@ -94,9 +94,9 @@ one other image. Each build compares its output with the original disc file and 
 `tools/data/image_hashes.json`, and fails on any byte that differs. `python3 tools/ape.py image-hashes` checks your disc
 dump and the files extracted from it against the same record.
 
-Sony's Psy-Q SDK is not included. Without it, Sony's library code is assembled from the disassembly, and the result
+The Psy-Q SDK is not included. Without it, its library code is assembled from the disassembly, and the result
 is still byte-identical. If you have the Psy-Q 4.5 SDK, put its `LIB` folder at `~/ape-tools/psyq/v45/LIB` (or set
-`PSYQ_LIBS`) and the build links Sony's own objects instead.
+`PSYQ_LIBS`) and the build links the SDK's own objects instead.
 
 ## Play it
 
@@ -132,7 +132,7 @@ prompt.
 | `src/game/` | The main executable `SCES_015.64`: the engine, by subsystem (`player/`, `monkeys/`, `enemies/`, `camera/`, `collision/`, `ui/`, `sound/` ...) |
 | `src/overlays/` | The 50 code blocks loaded from `KKIIDDZZ.BNS`: the title, menus, cutscenes and each stage's room code, one folder each |
 | `src/minigames/` | The three minigame executables: `ski_kidz_racing/` (MINI1), `specter_boxing/` (MINI2), `banana/` (MINI3, which the PAL game never launches) |
-| `include/` | The shared headers: structs, constants, and Sony's library declarations |
+| `include/` | The shared headers: structs, constants, and the Psy-Q library declarations |
 | `tools/` | `setup_toolchain.sh`, `run.sh` and `debug.sh` are the scripts to run; `ape.py` is the build's helper, and `data/` and `toolchain/` hold what it and the installer read |
 | `.vscode/` | Build, run and debug tasks |
 
