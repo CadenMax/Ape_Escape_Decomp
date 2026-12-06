@@ -44,7 +44,19 @@ case "$(uname -s)" in
         open -a "$REDUX" --args "${ARGS[@]}" ;;
     *)
         REDUX="${REDUX:-$(command -v pcsx-redux || true)}"
+        if [ -z "$REDUX" ]; then
+            for candidate in "$HOME/Applications"/*.AppImage "$HOME/.local/bin"/*.AppImage; do
+                [ -x "$candidate" ] || continue
+                case "$(basename "$candidate")" in
+                    PCSX*Redux*.AppImage) REDUX="$candidate"; break ;;
+                esac
+            done
+        fi
         [ -n "$REDUX" ] && [ -x "$REDUX" ] || { echo "error: PCSX-Redux not found (set REDUX)" >&2; exit 1; }
-        nohup "$REDUX" "${ARGS[@]}" >/dev/null 2>&1 &
+        if [[ "$REDUX" == *.AppImage ]]; then
+            nohup env APPIMAGE_EXTRACT_AND_RUN=1 "$REDUX" "${ARGS[@]}" >/dev/null 2>&1 &
+        else
+            nohup "$REDUX" "${ARGS[@]}" >/dev/null 2>&1 &
+        fi
         ;;
 esac
