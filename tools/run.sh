@@ -33,7 +33,8 @@ fi
 # -no-trace: Redux persists its instruction tracer in its config, and with it on
 # the game does not advance (tools/debug.sh). -exec: nothing else on Redux's
 # command line starts the CPU after -loadiso.
-ARGS=(-no-trace -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()")
+ARGS=(-no-trace -dofile "$PWD/tools/open_debug_menu.lua" \
+    -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()")
 echo "== starting PCSX-Redux on $DISC =="
 case "$(uname -s)" in
     Darwin)
