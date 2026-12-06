@@ -57,7 +57,16 @@ fi
 PORT="${PORT:-3333}"
 WEB_PORT="${WEB_PORT:-8080}"   # Redux web server, used only to resume after gdb
 ELF="build/debug/ape-debug.elf"
-DISC="${1:-Ape Escape (Europe)/Ape Escape (Europe).cue}"
+DEBUG_EXE="build/debug/SCES_015.64"
+RECOMP_DISC="build/Recomp Ape Escape (Europe)/Recomp Ape Escape (Europe).cue"
+DISC="${1:-}"
+if [ -z "$DISC" ]; then
+    if [ -f "$DEBUG_EXE" ] && { [ ! -f "$RECOMP_DISC" ] || [ "$DEBUG_EXE" -nt "$RECOMP_DISC" ]; }; then
+        echo "== injecting $DEBUG_EXE into a copy of the disc =="
+        APE_BUILD=build/debug python3 tools/ape.py build-disc
+    fi
+    DISC="$RECOMP_DISC"
+fi
 
 [ -f "$ELF" ] || { echo "error: $ELF missing -- run: APE_DEBUG=1 bash build.sh" >&2; exit 1; }
 [ -x "$GDB" ] || { echo "error: no MIPS gdb at $GDB" >&2
