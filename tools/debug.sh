@@ -90,7 +90,6 @@ if ! port_open; then
     echo "== starting PCSX-Redux on $DISC =="
     ARGS=(-interpreter -no-trace -debugger -gdb -gdb-port "$PORT" \
         -webserver -webserver-port "$WEB_PORT" \
-        -dofile "$PWD/tools/open_debug_menu.lua" \
         -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()")
     case "$(uname -s)" in
         Darwin)

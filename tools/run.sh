@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-EXE="build/SCES_015.64"
+EXE="${APE_BUILD:-build}/SCES_015.64"
 RECOMP="build/Recomp Ape Escape (Europe)/Recomp Ape Escape (Europe).cue"
 DISC="${1:-}"
 
@@ -33,8 +33,7 @@ fi
 # -no-trace: Redux persists its instruction tracer in its config, and with it on
 # the game does not advance (tools/debug.sh). -exec: nothing else on Redux's
 # command line starts the CPU after -loadiso.
-ARGS=(-no-trace -dofile "$PWD/tools/open_debug_menu.lua" \
-    -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()")
+ARGS=(-no-trace -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()")
 echo "== starting PCSX-Redux on $DISC =="
 case "$(uname -s)" in
     Darwin)

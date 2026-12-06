@@ -125,6 +125,27 @@ Source debugging needs macOS with PCSX-Redux in `/Applications`, and the toolcha
 configuration looks for gdb there). From a terminal, `bash tools/debug.sh` does the same and leaves you at a gdb
 prompt.
 
+### In-game developer menu
+
+The **PS1: Run debug build with developer menu** VS Code task builds `build/debug/SCES_015.64`, injects it into a
+playable disc copy, and starts PCSX-Redux. While gameplay is active, hold **L2 + R2** and press **Select** to open
+the developer menu. Use the D-pad to navigate, Left/Right to change values, R1 for larger steps, R2 to restore the
+selected value, and Circle/Square/Start to open submenus or activate actions.
+
+Menu entries are live-room/debug controls, not a universal cheats panel. Some values only become meaningful after a
+room, monkey, enemy, or gameplay mode has initialized them:
+
+- **MON PRM**'s `Param ID` targets a live radar-target/monkey slot; it may have no valid target in the hub or with no
+  monkeys nearby.
+- **ZAKO** controls also depend on the current room and active enemy spawns.
+- **MON xN** and **MON COL** depend on the room's initialized monkey and color state.
+- **KAKERU**, **SOUND**, and **COLTEST** expose movement, audio, and collision test variables and may produce
+  unintended movement or crashes if changed outside reasonable values.
+
+Change one value at a time, use R2 to restore it, and close the menu with Cross or Select before testing gameplay.
+Unexpected freezes or invalid selections are most likely state-dependent; reload the stage or restart the debug build
+before continuing.
+
 ## Where things are
 
 | Folder | What it holds |
