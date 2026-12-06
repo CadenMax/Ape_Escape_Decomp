@@ -33,7 +33,8 @@ fi
 # -no-trace: Redux persists its instruction tracer in its config, and with it on
 # the game does not advance (tools/debug.sh). -exec: nothing else on Redux's
 # command line starts the CPU after -loadiso.
-ARGS=(-no-trace -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()")
+ARGS=(-no-trace -no-gdb -no-webserver \
+    -loadiso "$PWD/$DISC" -exec "PCSX.resumeEmulator()")
 echo "== starting PCSX-Redux on $DISC =="
 case "$(uname -s)" in
     Darwin)
@@ -54,9 +55,9 @@ case "$(uname -s)" in
         fi
         [ -n "$REDUX" ] && [ -x "$REDUX" ] || { echo "error: PCSX-Redux not found (set REDUX)" >&2; exit 1; }
         if [[ "$REDUX" == *.AppImage ]]; then
-            nohup env APPIMAGE_EXTRACT_AND_RUN=1 "$REDUX" "${ARGS[@]}" >/dev/null 2>&1 &
+            exec env APPIMAGE_EXTRACT_AND_RUN=1 "$REDUX" "${ARGS[@]}"
         else
-            nohup "$REDUX" "${ARGS[@]}" >/dev/null 2>&1 &
+            exec "$REDUX" "${ARGS[@]}"
         fi
         ;;
 esac

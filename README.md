@@ -107,9 +107,10 @@ bash tools/run.sh
 ```
 
 This copies your disc into `build/Recomp Ape Escape (Europe)/` with the rebuilt executable in place of the original,
-and boots it in [PCSX-Redux](https://github.com/grumpycoders/pcsx-redux) (on macOS, `/Applications/PCSX-Redux.app`;
-set `REDUX` if it lives elsewhere). On Linux, set `REDUX` to a PCSX-Redux executable or AppImage if it is not on
-`PATH`.
+and opens [PCSX-Redux](https://github.com/grumpycoders/pcsx-redux) with the rebuilt disc automatically loaded and
+running (on macOS, `/Applications/PCSX-Redux.app`; set `REDUX` if it lives elsewhere). On Linux, set `REDUX` to a
+PCSX-Redux executable or AppImage if it is not on `PATH`. Linux launches stay attached to the terminal task so Redux
+startup errors remain visible.
 
 To make the normal disc copy without starting the emulator:
 
