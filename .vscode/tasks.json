@@ -139,6 +139,18 @@
         "PS1: Start PCSX-Redux GDB server"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "PS1: Open developer menu",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "tools/open_debug_menu.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ]
 }
